@@ -1,780 +1,443 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="description" content="This website serves as a dynamic platform for students and teachers, fostering collaboration, sharing resources, and enhancing the learning experience through innovative tools and engaging content.">
-    <title>Learn Together - EduVibe</title>
-    
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/favicon.ico" type="image/x-icon">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Standard Bootstrap 5.3.3 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Font Awesome 6.5.1 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A platform for students and teachers to collaborate, share resources and enjoy learning together.">
+<title>Learn Together</title>
+<link rel="icon" href="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* jarallax base (from your file) */
+.jarallax{position:relative;z-index:0}
+.jarallax>.jarallax-img{position:absolute;object-fit:cover;font-family:'object-fit: cover;';top:0;left:0;width:100%;height:100%;z-index:-1}
 
+:root{--saffron:#f8961e;--green:#90be6d;--ink:#232323;--cream:#fef5e9;--white:#fff;--red:#e53935;--radius:2rem}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+img{display:block;width:100%;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.15}
+.wrap{width:min(1140px,100% - 2rem);margin-inline:auto}
+section{padding:5rem 0}
+.title{font-size:clamp(2rem,5vw,3.5rem);text-align:center;margin-bottom:3rem;font-weight:700}
+.btn{display:inline-block;border:2px solid transparent;border-radius:50px;padding:.85rem 2rem;font:600 1.05rem inherit;font-family:inherit;cursor:pointer;transition:.25s}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 4px 12px rgba(229,57,53,.3)}
+.btn-red:hover{background:#d32f2f;transform:translateY(-2px)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#abce90}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
 
-  <link rel="stylesheet" href="./assets/css/style1.css">
-  <link rel="stylesheet" href="./assets/css/style2.css">
-  <link rel="stylesheet" href="./assets/css/style3.css">
-  <link rel="stylesheet" href="./assets/css/style4.css">
-  <link rel="stylesheet" href="./assets/css/style5.css">
-  <link rel="stylesheet" href="./assets/css/style6.css">
-  <link rel="stylesheet" href="./assets/css/style7.css">
-  <link rel="stylesheet" href="./assets/css/style8.css">
+/* nav */
+.nav{position:fixed;top:1rem;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-radius:100vw;padding:.5rem 1rem .5rem .75rem;box-shadow:0 30px 60px rgba(27,31,10,.08);position:relative}
+.brand{display:flex;align-items:center;gap:.75rem;font-weight:700;font-size:1.25rem}
+.brand img{height:3rem;width:auto;border-radius:50%}
+.menu{display:flex;align-items:center;gap:.5rem;list-style:none;padding:0}
+.menu a{padding:.6rem 1rem;border-radius:1rem;font-weight:500;transition:.2s}
+.menu a:hover{background:rgba(27,31,10,.06)}
+.burger{display:none;background:none;border:0;width:2.25rem;height:2.25rem;cursor:pointer;flex-direction:column;justify-content:center;gap:6px}
+.burger span{display:block;height:2px;background:#000;transition:.25s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:860px){
+  .burger{display:flex}
+  .nav-panel{position:absolute;top:115%;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:1.5rem;padding:1rem;display:none;flex-direction:column;align-items:stretch;gap:.5rem;text-align:center}
+  .nav-panel.open{display:flex}
+  .menu{flex-direction:column}
+}
+@media(min-width:861px){.nav-panel{display:flex;align-items:center;gap:1rem}}
 
-  <link rel="stylesheet" href="./assets/css/additional_css.css" type="text/css">
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:flex-end;text-align:center;color:#fff;padding:8rem 0 4rem}
+.hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:-1}
+.hero h1{font-size:clamp(3rem,11vw,7.5rem);font-weight:700;margin-bottom:1rem}
+.hero p{font-size:1.25rem;font-weight:500;max-width:600px;margin:0 auto 1.75rem;text-shadow:0 2px 4px rgba(0,0,0,.3)}
+.namaste{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:50px;padding:.3rem 1rem;font-size:.95rem;margin-bottom:1.25rem}
+.band{min-height:60vh;padding:0}
 
+/* gallery marquee */
+.gallery{background:#fff;overflow:hidden}
+.track{display:flex;gap:2rem;width:max-content;animation:slide 30s linear infinite}
+.track:hover{animation-play-state:paused}
+.track img{width:min(32vw,420px);min-width:220px;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
+@keyframes slide{to{transform:translateX(calc(-50% - 1rem))}}
 
-    <style>
-        /* =========================================
-           CUSTOM STYLES (Replaces Mobirise CSS)
-           ========================================= */
-        :root {
-            --primary-color: #e53935;
-            --primary-hover: #d32f2f;
-            --text-dark: #232323;
-            --text-muted: #555555;
-            --bg-light: #f8f9fa;
-        }
+/* about */
+.about{background:#fff}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1.25rem}
+.about p+p{margin-top:1rem}
+.about img{border-radius:var(--radius)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
 
-        html {
-            scroll-behavior: smooth; /* Replaces SmoothScroll.js */
-        }
+/* testimonials */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.quote{background:#fff;border-radius:var(--radius);padding:2.25rem 1.5rem;text-align:center}
+.quote img{width:80px;height:80px;border-radius:50%;object-fit:cover;margin:1.25rem auto .75rem}
+.quote b{font-weight:600}
 
-        body {
-            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--text-dark);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+/* blog */
+.post{background:#fff;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.post img{height:320px;object-fit:cover;border-radius:0}
+.post div{padding:1.5rem}
+.post time{font-size:.9rem;opacity:.7}
+.post h3{font-size:1.5rem;margin:.4rem 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
 
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Manrope', sans-serif;
-            font-weight: 700;
-        }
+/* faq */
+.faq{max-width:860px;margin-inline:auto}
+details{background:#fff;border-radius:var(--radius);padding:1.5rem 2rem;margin-bottom:1rem}
+summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;list-style:none;cursor:pointer;font-weight:600;font-size:1.2rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:.6rem;height:.6rem;border-right:2px solid #000;border-bottom:2px solid #000;transform:rotate(45deg);transition:transform .35s}
+details[open] summary::after{transform:rotate(225deg)}
+details p{margin-top:.85rem;color:#444}
 
-        /* --- Navbar --- */
-        .navbar {
-            background-color: #ffffff;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
-            padding: 1rem 0;
-            transition: all 0.3s ease;
-        }
-        .navbar-brand img {
-            height: 3.5rem;
-            object-fit: contain;
-        }
-        .navbar-caption {
-            font-weight: 700;
-            color: var(--text-dark);
-            text-decoration: none;
-            font-size: 1.5rem;
-            margin-left: 0.5rem;
-        }
-        .nav-link {
-            font-weight: 500;
-            color: var(--text-dark) !important;
-            margin: 0 0.5rem;
-            transition: color 0.3s ease;
-        }
-        .nav-link:hover {
-            color: var(--primary-color) !important;
-        }
-        .btn-primary {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-            font-weight: 600;
-            padding: 0.6rem 1.5rem;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-        }
-        .btn-primary:hover {
-            background-color: var(--primary-hover);
-            border-color: var(--primary-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(229, 57, 53, 0.3);
-        }
+/* video */
+.video{position:relative;min-height:70vh;padding:0;overflow:hidden;background:#000}
+.video iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}
+.video::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.3)}
 
-        /* --- Hero Section (Standard CSS Parallax replaces Jarallax) --- */
-        .hero-section {
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo1.jpg') center/cover no-repeat fixed;
-            color: white;
-            padding: 10rem 0 8rem;
-            text-align: center;
-        }
-        .hero-title {
-            font-size: 4rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-        .hero-subtitle {
-            font-size: 1.25rem;
-            font-weight: 500;
-            margin-bottom: 2rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
+/* cta */
+.cta{background:var(--saffron)}
+.cta form{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+input,textarea{font:inherit;width:100%;border:1px solid transparent;border-radius:40px;padding:1rem 1.5rem;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+input:focus,textarea:focus{border-color:var(--green)}
+.cta input{width:min(420px,100%)}
+.note{text-align:center;margin-top:1rem;font-weight:600;min-height:1.5em}
 
-        /* --- Global Section Spacing --- */
-        .section-padding {
-            padding: 5rem 0;
-        }
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-            font-size: 2.5rem;
-        }
+/* ticker + metrics */
+.ticker{background:#fff;overflow:hidden;padding:3rem 0}
+.ticker .track{animation-duration:25s;gap:3rem;font-size:clamp(2rem,5vw,4rem);font-weight:700;white-space:nowrap}
+.metrics{background:#fff;padding-top:2rem}
+.metrics .grid3{text-align:center}
+.metrics strong{display:block;font-size:clamp(2.5rem,6vw,4.5rem);color:var(--green)}
+.metrics span{font-size:1.4rem;font-weight:600}
 
-        /* --- Gallery --- */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-        }
-        .gallery-grid img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 12px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .gallery-grid img:hover {
-            transform: scale(1.03);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-        }
+/* social */
+.social{background:#fff;text-align:center}
+.social .row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.social a{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:.3s}
+.social a:hover{transform:translateY(-4px)}
+.social svg{width:30px;height:30px;fill:currentColor}
 
-        /* --- About --- */
-        .about-img {
-            border-radius: 12px;
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-            width: 100%;
-            object-fit: cover;
-        }
+/* contact */
+.form{max-width:760px;margin-inline:auto;display:grid;gap:1rem}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+textarea{border-radius:1.5rem;min-height:140px;resize:vertical}
+@media(max-width:600px){.form .two{grid-template-columns:1fr}}
+.info div{background:#fff;border-radius:var(--radius);padding:2rem}
+.info h3{margin-bottom:.5rem}
 
-        /* --- Testimonials --- */
-        .testimonials-section {
-            background-color: var(--bg-light);
-        }
-        .testimonial-card {
-            background: #fff;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            height: 100%;
-            transition: transform 0.3s ease;
-        }
-        .testimonial-card:hover {
-            transform: translateY(-5px);
-        }
-        .testimonial-card img {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 1rem;
-        }
-
-        /* --- Blog --- */
-        .blog-card {
-            border: none;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
-            height: 100%;
-        }
-        .blog-card:hover {
-            transform: translateY(-5px);
-        }
-        .blog-card img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-        }
-        .blog-card .card-body {
-            padding: 1.5rem;
-        }
-        .blog-date {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 0.5rem;
-        }
-
-        /* --- FAQ Accordion --- */
-        .faq-section {
-            background-color: var(--bg-light);
-        }
-        .accordion-button:not(.collapsed) {
-            background-color: rgba(229, 57, 53, 0.1);
-            color: var(--primary-color);
-            font-weight: 600;
-        }
-        .accordion-button:focus {
-            box-shadow: none;
-            border-color: rgba(229, 57, 53, 0.25);
-        }
-        .accordion-button:not(.collapsed)::after {
-            filter: invert(20%) sepia(85%) saturate(7465%) hue-rotate(355deg) brightness(90%) contrast(101%);
-        }
-        .faq-answer {
-            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: 1.05rem;     
-            font-weight: 400;
-            line-height: 1.6;
-            color: #444;
-            margin: 0;
-            padding: 0 1.25rem 1.25rem 1.25rem;      
-        }
-        .sign {
-            display: inline-block;
-            margin-left: 0.75rem;
-            transition: transform 0.3s ease;
-            font-size: 1rem;
-            color: #555;
-        }
-        .sign.rotate {
-            transform: rotate(180deg);
-        }
-
-        /* --- CTA Section --- */
-        .cta-section {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo13.jpg') center/cover no-repeat fixed;
-            color: white;
-            padding: 6rem 0;
-            text-align: center;
-        }
-
-        /* --- Metrics --- */
-        .metrics-section {
-            text-align: center;
-        }
-        .metric-number {
-            font-size: 3.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            line-height: 1;
-            margin-bottom: 0.5rem;
-        }
-
-        /* --- Social --- */
-        .social-section {
-            background-color: var(--bg-light);
-            text-align: center;
-        }
-        .social-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background-color: #fff;
-            color: var(--text-dark);
-            font-size: 1.25rem;
-            margin: 0 0.5rem;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .social-icon:hover {
-            background-color: var(--primary-color);
-            color: white;
-            transform: translateY(-3px);
-        }
-
-        /* --- Forms --- */
-        .form-control {
-            padding: 0.8rem 1rem;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-            transition: all 0.3s ease;
-        }
-        .form-control:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.2rem rgba(229, 57, 53, 0.25);
-        }
-
-        /* --- Contact Info --- */
-        .contact-info-section {
-            background-color: var(--bg-light);
-        }
-        .contact-item {
-            padding: 2rem;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            height: 100%;
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-        .contact-item:hover {
-            transform: translateY(-5px);
-        }
-        .contact-item i {
-            font-size: 2rem;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-
-        /* --- Footer --- */
-        footer {
-            background-color: #1a1a1a;
-            color: #fff;
-            padding: 3rem 0;
-        }
-        footer a {
-            color: #ccc;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        footer a:hover {
-            color: #fff;
-        }
-        .footer-links {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .footer-links li {
-            display: inline-block;
-            margin: 0 1rem;
-        }
-
-        /* --- Responsive --- */
-        @media (max-width: 768px) {
-            .hero-title { font-size: 2.5rem; }
-            .hero-section { padding: 8rem 0 6rem; }
-        }
-    </style>
+footer{background:#000;color:#fff;padding:2rem 0 3rem;border-top:6px solid;border-image:linear-gradient(90deg,#f8961e 33%,#fff 33% 66%,#2e8b57 66%) 1}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer ul{display:flex;gap:1.5rem;list-style:none;padding:0}
+/* ---- enhancements ---- */
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--saffron),var(--green));z-index:60}
+#top-btn{position:fixed;right:1.25rem;bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;border:0;background:var(--saffron);color:#fff;font-size:1.4rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:40;box-shadow:0 8px 20px rgba(248,150,30,.45)}
+#top-btn.show{opacity:1;pointer-events:auto}#top-btn:hover{transform:translateY(-4px)}
+.nav,.nav .wrap{transition:.3s}.nav.scrolled{top:.4rem}.nav.scrolled .wrap{box-shadow:0 10px 30px rgba(0,0,0,.14);padding-block:.15rem}
+.menu a.on{background:rgba(144,190,109,.28)}
+.btn:hover{transform:translateY(-2px)}.btn-green{box-shadow:0 4px 14px rgba(144,190,109,.45)}
+.hero h1{letter-spacing:-.02em;text-shadow:0 8px 30px rgba(0,0,0,.4)}
+.gallery .track+.track{margin-top:2rem;animation-direction:reverse}
+.track img{transition:transform .5s,box-shadow .5s}
+.track img:hover{transform:scale(1.05) rotate(-1deg);box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.about .wrap>img{box-shadow:0 30px 60px rgba(0,0,0,.18);transition:transform .6s}
+.about .wrap>img:hover{transform:rotate(-1.5deg) scale(1.02)}
+.quote,.post,.info div,.metrics .grid3>div{box-shadow:0 10px 30px rgba(0,0,0,.06);transition:transform .35s,box-shadow .35s}
+.quote:hover,.post:hover,.info div:hover{transform:translateY(-8px);box-shadow:0 25px 50px rgba(0,0,0,.14)}
+.quote{position:relative;border-top:5px solid var(--green)}
+.quote:nth-child(3n+2){border-color:var(--saffron)}.quote:nth-child(3n){border-color:var(--red)}
+.quote::before{content:"“";position:absolute;top:.4rem;left:1.25rem;font-size:5rem;line-height:1;color:var(--green);opacity:.45}
+.quote blockquote{font-size:1.1rem;font-weight:500;padding-top:1rem}
+.post img{transition:transform .6s}.post:hover img{transform:scale(1.07)}
+.post{border-bottom:5px solid var(--saffron)}.post:nth-child(even){border-color:var(--green)}
+details{box-shadow:0 8px 24px rgba(0,0,0,.05);border-left:6px solid transparent;transition:.3s}
+details[open]{border-left-color:var(--saffron);box-shadow:0 16px 36px rgba(0,0,0,.1)}
+summary::after{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23232323' stroke-width='2'/%3E%3C/svg%3E") center/55% no-repeat;border:0;transform:none}
+details[open] summary::after{transform:rotate(180deg);background-color:var(--saffron)}
+.vtext{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:1.5rem;text-align:center;color:#fff;padding:2rem}
+.vtext h2{font-size:clamp(2rem,6vw,4.5rem);max-width:14ch;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.ticker span{-webkit-text-stroke:2px var(--ink);color:transparent;transition:color .3s}.ticker:hover span{color:var(--saffron)}
+.metrics .grid3>div{background:var(--cream);border-radius:var(--radius);padding:2rem 1rem}
+.cta{background:linear-gradient(rgba(248,150,30,.9),rgba(170,75,0,.93)),url(https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo13.jpg) center/cover fixed}
+.cta .title{color:#fff}.cta .lead{text-align:center;max-width:620px;margin:-1.5rem auto 2rem;font-size:1.15rem;color:#fff}
+.vtext p{font-size:1.2rem;max-width:38ch}
+.info div{text-align:center}.info i{display:block;font-size:2rem;color:var(--red);margin-bottom:1rem}
+.gallery img{cursor:zoom-in}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:100;padding:1rem;cursor:zoom-out}
+.lb.on{display:grid}.lb img{width:auto;max-width:min(92vw,1100px);max-height:88vh;object-fit:contain;border-radius:1rem}
+.lb button{position:absolute;top:1rem;right:1.25rem;background:none;border:0;color:#fff;font-size:2.5rem;cursor:pointer}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.track{animation:none}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="#">
-                <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo1.jpg" alt="EduVibe Logo">
-                <span class="navbar-caption">EduVibe</span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
-                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#resources">Resources</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#community">Community</a></li>
-                    <li class="nav-item ms-lg-3"><a class="btn btn-primary" href="#">Join Us</a></li>
-                </ul>
-            </div>
+<div id="bar"></div>
+<button id="top-btn" aria-label="Back to top">↑</button>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo1.jpg" alt="EduVibe logo">EduVibe</a>
+    <button class="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="panel"><span></span><span></span><span></span></button>
+    <div class="nav-panel" id="panel">
+      <ul class="menu">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#blog">Resources</a></li>
+        <li><a href="#social">Community</a></li>
+      </ul>
+      <a class="btn btn-green" href="#join">Join Us</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero jarallax" data-speed="0.5">
+    <img class="jarallax-img" src="https://images.unsplash.com/photo-1509869175650-a1d97972541a?auto=format&fit=crop&w=1800&q=70" alt="">
+    <div class="wrap">
+      <span class="namaste">Namaste 🙏 welcome</span>
+      <h1>Learn Loud</h1>
+      <p>Where Students and Teachers Unite for Epic Learning Adventures!</p>
+      <a class="btn btn-red" href="https://softwarelabs.vercel.app">Get Started</a>
+    </div>
+  </section>
+
+  <section class="band jarallax" data-speed="0.4" aria-hidden="true">
+    <img class="jarallax-img" src="https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?auto=format&fit=crop&w=1800&q=70" alt="">
+  </section>
+
+  <section class="gallery">
+    <h2 class="title">Explore Our World</h2>
+    <div class="track" id="gal"></div>
+    <div class="track" id="gal2"></div>
+  </section>
+
+  <section class="about">
+    <div class="wrap">
+      <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo6.jpg" alt="Students learning together" loading="lazy">
+      <div>
+        <h2>Empowering Minds Together</h2>
+        <p>Welcome to the ultimate hub where students and teachers unite! We’re not just a website; we’re a revolution in education. Forget boring lectures and stale textbooks; we’re here to make learning an adventure!</p>
+        <p>Our mission is to ignite curiosity and foster creativity in every learner. Whether you’re a student looking to conquer the world or a teacher aiming to inspire the next generation, we’ve got your back. Join us as we break the mold and redefine what it means to learn and teach!</p>
+        <p>With a team of passionate educators, tech wizards, and creative thinkers, we’re dedicated to providing resources that are as engaging as they are educational. Let’s make learning fun, shall we?</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">Cheers!</h2>
+      <div class="grid3" id="cheers"></div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="wrap">
+      <h2 class="title">Knowledge is Power</h2>
+      <div class="grid2" id="posts"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">Curious Minds Ask</h2>
+      <div class="faq">
+        <details open><summary>What is this website about?</summary><p>We’re here to make learning fun and engaging for everyone!</p></details>
+        <details><summary>Who can join this platform?</summary><p>Students, teachers, and anyone who loves learning!</p></details>
+        <details><summary>Are there resources for teachers?</summary><p>Absolutely! We have tons of resources to help you teach better!</p></details>
+        <details><summary>Can students contribute content?</summary><p>Yes! We love student creativity and encourage contributions!</p></details>
+        <details><summary>How can I get involved?</summary><p>Sign up, explore, and start sharing your ideas!</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="video">
+    <div class="vtext"><h2>Experience Learning Differently</h2><p>Watch how EduVibe is transforming classrooms around the world.</p><a class="btn btn-red" href="#join">Join the fun</a></div>
+    <iframe src="https://www.youtube.com/embed/v7HY7IecFQY?autoplay=1&loop=1&playlist=v7HY7IecFQY&start=20&mute=1&playsinline=1&controls=0" title="Background video" allow="autoplay; encrypted-media" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+  </section>
+
+  <section class="cta" id="join">
+    <div class="wrap">
+      <h2 class="title">Join the Learning Revolution Today!</h2>
+      <p class="lead">Subscribe to our newsletter and get the latest resources, tips, and community updates delivered straight to your inbox.</p>
+      <form data-msg="Thanks for subscribing!">
+        <input type="email" name="email" placeholder="test@email.com" aria-label="Email" required>
+        <button class="btn btn-green" type="submit">Subscribe Now!</button>
+      </form>
+      <p class="note" role="status"></p>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="track" id="tick"></div></div>
+
+  <section class="metrics">
+    <div class="wrap grid3">
+      <div><strong>10,000+</strong><span>Happy Students</span></div>
+      <div><strong>500+</strong><span>Amazing Teachers</span></div>
+      <div><strong>1,000+</strong><span>Resources Available</span></div>
+    </div>
+  </section>
+
+  <section class="social" id="social">
+    <div class="wrap">
+      <h2 class="title">Join Our Wild Ride!</h2>
+      <div class="row">
+        <a href="#" style="background:#1778f2" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4.5 1.8-4.5 4.3V8H7v3.5h2.5V22H14V11.5h2.8L17.5 8z"/></svg></a>
+        <a href="#" style="background:#000" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.8 3h3L14.3 10.5 22 21h-6l-4.7-6.2L5.9 21h-3l7-8L2.4 3h6.2l4.3 5.7zm-1 16.2h1.7L7.7 4.7H5.9z"/></svg></a>
+        <a href="#" style="background:#f00075" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM7.5 2h9A5.5 5.5 0 0122 7.5v9a5.5 5.5 0 01-5.5 5.5h-9A5.5 5.5 0 012 16.5v-9A5.5 5.5 0 017.5 2zm0 1.8A3.7 3.7 0 003.8 7.5v9a3.7 3.7 0 003.7 3.7h9a3.7 3.7 0 003.7-3.7v-9a3.7 3.7 0 00-3.7-3.7z"/></svg></a>
+        <a href="#" style="background:#111" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.5 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .9.1V9a6.2 6.2 0 106.2 6.2V8.7a7.6 7.6 0 004.4 1.4V6.8a4.5 4.5 0 01-4.4-4.8z"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="title">Get in Touch Now!</h2>
+      <form class="form" data-msg="Thanks for filling out the form!">
+        <div class="two">
+          <input type="text" name="name" placeholder="Name" aria-label="Name" required>
+          <input type="email" name="email" placeholder="Email" aria-label="Email" required>
         </div>
-    </nav>
+        <textarea name="message" placeholder="Message" aria-label="Message" required></textarea>
+        <button class="btn btn-green" type="submit" style="justify-self:center">Send It!</button>
+        <p class="note" role="status"></p>
+      </form>
+    </div>
+  </section>
 
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <h1 class="hero-title">Learn Loud</h1>
-                    <p class="hero-subtitle">Where Students and Teachers Unite for Epic Learning Adventures!</p>
-                    <a href="https://softwarelabs.vercel.app" class="btn btn-primary btn-lg">Get Started</a>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section>
+    <div class="wrap">
+      <h2 class="title">Contact Us</h2>
+      <div class="grid2 info">
+        <div><h3>Phone</h3><p>*******780</p></div>
+        <div><h3>Email</h3><p><a href="mailto:softwarelabschd@gmail.com">softwarelabschd@gmail.com</a></p></div>
+        <div><h3>Address</h3><p>#765 , Next Appartments , New York</p></div>
+        <div><h3>Office Hours</h3><p>Mon-Fri: 9am - 5pm</p></div>
+      </div>
+    </div>
+  </section>
+</main>
 
-    <!-- Gallery Section -->
-    <section class="section-padding bg-white" id="gallery">
-        <div class="container">
-            <h2 class="section-title">Explore Our World</h2>
-            <div class="gallery-grid">
-                <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo2.jpg" alt="Gallery Image 1">
-                <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo3.jpg" alt="Gallery Image 2">
-                <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo4.jpg" alt="Gallery Image 3">
-                <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo5.jpg" alt="Gallery Image 4">
-            </div>
-        </div>
-    </section>
+<footer>
+  <div class="wrap">
+    <p>© 2026 SoftwareLabs. All rights reserved.</p>
+    <ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Support</a></li><li><a href="#">Contact</a></li></ul>
+  </div>
+</footer>
 
-    <!-- About Section -->
-    <section class="section-padding bg-white" id="about">
-        <div class="container">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-6">
-                    <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo6.jpg" alt="About Us" class="about-img">
-                </div>
-                <div class="col-lg-6">
-                    <h2 class="mb-4">Empowering Minds Together</h2>
-                    <p class="mb-3">Welcome to the ultimate hub where students and teachers unite! We’re not just a website; we’re a revolution in education. Forget boring lectures and stale textbooks; we’re here to make learning an adventure!</p>
-                    <p class="mb-3">Our mission is to ignite curiosity and foster creativity in every learner. Whether you’re a student looking to conquer the world or a teacher aiming to inspire the next generation, we’ve got your back. Join us as we break the mold and redefine what it means to learn and teach!</p>
-                    <p class="mb-3">With a team of passionate educators, tech wizards, and creative thinkers, we’re dedicated to providing resources that are as engaging as they are educational. Let’s make learning fun, shall we?</p>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- Libraries: parallax only. Bootstrap/Mobirise bundles are no longer needed. -->
+<script src="https://cdn.jsdelivr.net/npm/jarallax@2.2.1/dist/jarallax.min.js"></script>
+<script>
+const IMG = n => `https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo${n}.jpg`;
 
-    <!-- Testimonials Section -->
-    <section class="section-padding testimonials-section" id="testimonials">
-        <div class="container">
-            <h2 class="section-title">Cheers!</h2>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4">
-                    <div class="testimonial-card">
-                        <p class="mb-3">"This site turned my boring classes into epic adventures!"</p>
-                        <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo7.jpg" alt="Emily">
-                        <h5 class="mb-0">Emily, Student</h5>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="testimonial-card">
-                        <p class="mb-3">"Finally, a platform that understands teachers! It’s a game changer!"</p>
-                        <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo8.jpg" alt="Mr. Smith">
-                        <h5 class="mb-0">Mr. Smith, Teacher</h5>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="testimonial-card">
-                        <p class="mb-3">"I never thought learning could be this fun!"</p>
-                        <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo9.jpg" alt="Liam">
-                        <h5 class="mb-0">Liam, Student</h5>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="testimonial-card">
-                        <p class="mb-3">"The resources here are pure gold!"</p>
-                        <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo10.jpg" alt="Ms. Johnson">
-                        <h5 class="mb-0">Ms. Johnson, Teacher</h5>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="testimonial-card">
-                        <p class="mb-3">"I’m actually excited about school now!"</p>
-                        <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo11.jpg" alt="Sophia">
-                        <h5 class="mb-0">Sophia, Student</h5>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="testimonial-card">
-                        <p class="mb-3">"This site is a lifesaver for teachers!"</p>
-                        <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo12.jpg" alt="Mr. Brown">
-                        <h5 class="mb-0">Mr. Brown, Teacher</h5>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+// data-driven sections keep the HTML short and easy to edit
+const cheers = [
+  [7,"This site turned my boring classes into epic adventures!","Emily, Student"],
+  [8,"Finally, a platform that understands teachers! It’s a game changer!","Mr. Smith, Teacher"],
+  [9,"I never thought learning could be this fun!","Liam, Student"],
+  [10,"The resources here are pure gold!","Ms. Johnson, Teacher"],
+  [11,"I’m actually excited about school now!","Sophia, Student"],
+  [12,"This site is a lifesaver for teachers!","Mr. Brown, Teacher"]
+];
+document.getElementById('cheers').innerHTML = cheers.map(([n,t,w]) =>
+  `<figure class="quote"><blockquote>${t}</blockquote><img src="${IMG(n)}" alt="" loading="lazy"><figcaption><b>${w}</b></figcaption></figure>`).join('');
 
-    <!-- Blog Section -->
-    <section class="section-padding bg-white" id="resources">
-        <div class="container">
-            <h2 class="section-title">Knowledge is Power</h2>
-            <div class="row g-4">
-                <div class="col-md-6">
-                    <div class="card blog-card">
-                        <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo13.jpg" class="card-img-top" alt="Blog 1">
-                        <div class="card-body">
-                            <p class="blog-date">2024-08-01</p>
-                            <h5 class="card-title">Top 10 Study Hacks You Need</h5>
-                            <p class="card-text text-muted">Unlock your potential with these genius study tips!</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="card blog-card">
-                        <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo14.jpg" class="card-img-top" alt="Blog 2">
-                        <div class="card-body">
-                            <p class="blog-date">2024-08-05</p>
-                            <h5 class="card-title">How to Survive Teacher Meetings</h5>
-                            <p class="card-text text-muted">Master the art of nodding and smiling!</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="card blog-card">
-                        <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo15.jpg" class="card-img-top" alt="Blog 3">
-                        <div class="card-body">
-                            <p class="blog-date">2024-08-10</p>
-                            <h5 class="card-title">The Secret Life of Teachers</h5>
-                            <p class="card-text text-muted">Ever wondered what teachers do after school?</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="card blog-card">
-                        <img src="https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo16.jpg" class="card-img-top" alt="Blog 4">
-                        <div class="card-body">
-                            <p class="blog-date">2024-08-12</p>
-                            <h5 class="card-title">Why Homework is Overrated</h5>
-                            <p class="card-text text-muted">Let’s talk about the real issues here!</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+const posts = [
+  [13,"2024-08-01","Top 10 Study Hacks You Need","Unlock your potential with these genius study tips!"],
+  [14,"2024-08-05","How to Survive Teacher Meetings","Master the art of nodding and smiling!"],
+  [15,"2024-08-10","The Secret Life of Teachers","Ever wondered what teachers do after school?"],
+  [16,"2024-08-12","Why Homework is Overrated","Let’s talk about the real issues here!"]
+];
+document.getElementById('posts').innerHTML = posts.map(([n,d,t,s]) =>
+  `<article class="post"><img src="${IMG(n)}" alt="" loading="lazy"><div><time datetime="${d}">${d}</time><h3>${t}</h3><p>${s}</p></div></article>`).join('');
 
-    <!-- FAQ Section -->
-    <section class="section-padding faq-section">
-        <div class="container">
-            <h2 class="section-title">Curious Minds Ask</h2>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="accordion" id="faqAccordion">
-                        <div class="accordion-item border-0 mb-3 rounded shadow-sm bg-white">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true">
-                                    What is this website about?
-                                    <span class="sign fa-solid fa-chevron-down"></span>
-                                </button>
-                            </h2>
-                            <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                                <div class="faq-answer">We’re here to make learning fun and engaging for everyone!</div>
-                            </div>
-                        </div>
-                        <div class="accordion-item border-0 mb-3 rounded shadow-sm bg-white">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
-                                    Who can join this platform?
-                                    <span class="sign fa-solid fa-chevron-down"></span>
-                                </button>
-                            </h2>
-                            <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="faq-answer">Students, teachers, and anyone who loves learning!</div>
-                            </div>
-                        </div>
-                        <div class="accordion-item border-0 mb-3 rounded shadow-sm bg-white">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
-                                    Are there resources for teachers?
-                                    <span class="sign fa-solid fa-chevron-down"></span>
-                                </button>
-                            </h2>
-                            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="faq-answer">Absolutely! We have tons of resources to help you teach better!</div>
-                            </div>
-                        </div>
-                        <div class="accordion-item border-0 mb-3 rounded shadow-sm bg-white">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
-                                    Can students contribute content?
-                                    <span class="sign fa-solid fa-chevron-down"></span>
-                                </button>
-                            </h2>
-                            <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="faq-answer">Yes! We love student creativity and encourage contributions!</div>
-                            </div>
-                        </div>
-                        <div class="accordion-item border-0 mb-3 rounded shadow-sm bg-white">
-                            <h2 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5">
-                                    How can I get involved?
-                                    <span class="sign fa-solid fa-chevron-down"></span>
-                                </button>
-                            </h2>
-                            <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                                <div class="faq-answer">Sign up, explore, and start sharing your ideas!</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+// looping tracks (content doubled for a seamless loop)
+const g = [2,3,4,5].map(n => `<img src="${IMG(n)}" alt="Gallery photo ${n-1}" loading="lazy">`).join('');
+document.getElementById('gal').innerHTML = g + g;
+const t = '☁️ Best offers ☁️ Free delivery ☁️ Perfect design ☁️ Comfort ☁️ Support 24/7 ☁️ Vibes ';
+document.getElementById('tick').innerHTML = `<span>${t}</span><span>${t}</span>`;
 
-    <!-- Video Background Section (Standardized) -->
-    <section class="section-padding bg-dark text-white text-center position-relative overflow-hidden">
-        <div class="position-absolute top-0 start-0 w-100 h-100" style="z-index: 0; opacity: 0.3;">
-            <iframe src="https://www.youtube.com/embed/v7HY7IecFQY?autoplay=1&loop=1&playlist=v7HY7IecFQY&t=20&mute=1&playsinline=1&controls=0&showinfo=0" 
-                    style="width: 100vw; height: 56.25vw; min-height: 100vh; min-width: 177.77vh; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;" 
-                    frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-        </div>
-        <div class="container position-relative" style="z-index: 1;">
-            <h2 class="display-4 fw-bold">Experience Learning Differently</h2>
-            <p class="lead">Watch how EduVibe is transforming classrooms around the world.</p>
-        </div>
-    </section>
+// parallax
+if (window.jarallax && !matchMedia('(prefers-reduced-motion: reduce)').matches) jarallax(document.querySelectorAll('.jarallax'));
 
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <h2 class="mb-4">Join the Learning Revolution Today!</h2>
-                    <p class="mb-4 lead">Subscribe to our newsletter and get the latest resources, tips, and community updates delivered straight to your inbox.</p>
-                    <form class="row g-3 justify-content-center">
-                        <div class="col-md-6">
-                            <input type="email" class="form-control form-control-lg" placeholder="test@email.com" required>
-                        </div>
-                        <div class="col-md-auto">
-                            <button type="submit" class="btn btn-primary btn-lg w-100">Subscribe Now!</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
+document.getElementById('gal2').innerHTML = [5,4,3,2].map(n => `<img src="${IMG(n)}" alt="" loading="lazy">`).join('').repeat(2);
 
-    <!-- Metrics Section -->
-    <section class="section-padding metrics-section bg-white">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="metric-number">10,000+</div>
-                    <h4>Happy Students</h4>
-                </div>
-                <div class="col-md-4">
-                    <div class="metric-number">500+</div>
-                    <h4>Amazing Teachers</h4>
-                </div>
-                <div class="col-md-4">
-                    <div class="metric-number">1,000+</div>
-                    <h4>Resources Available</h4>
-                </div>
-            </div>
-        </div>
-    </section>
+// scroll progress, sticky nav state, back-to-top
+const nav = document.querySelector('.nav'), topBtn = document.getElementById('top-btn'), bar = document.getElementById('bar');
+addEventListener('scroll', () => {
+  const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  nav.classList.toggle('scrolled', y > 40);
+  topBtn.classList.toggle('show', y > 600);
+  bar.style.width = (h > 0 ? y / h * 100 : 0) + '%';
+}, { passive: true });
+topBtn.onclick = () => scrollTo({ top: 0 });
 
-    <!-- Social Section -->
-    <section class="section-padding social-section" id="community">
-        <div class="container">
-            <h2 class="section-title">Join Our Wild Ride!</h2>
-            <div class="mt-4">
-                <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="#" class="social-icon" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#" class="social-icon" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-            </div>
-        </div>
-    </section>
+// active menu link
+const links = [...document.querySelectorAll('.menu a')];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+}), { rootMargin: '-40% 0px -55% 0px' });
+['top', 'blog', 'social'].forEach(id => spy.observe(document.getElementById(id)));
 
-    <!-- Contact Form Section -->
-    <section class="section-padding bg-white">
-        <div class="container">
-            <h2 class="section-title">Get in Touch Now!</h2>
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <form>
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <input type="text" class="form-control" placeholder="Name" required>
-                            </div>
-                            <div class="col-md-6">
-                                <input type="email" class="form-control" placeholder="Email" required>
-                            </div>
-                            <div class="col-12">
-                                <textarea class="form-control" rows="5" placeholder="Message" required></textarea>
-                            </div>
-                            <div class="col-12 text-center mt-4">
-                                <button type="submit" class="btn btn-primary btn-lg px-5">Send It!</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
+// reveal on scroll + animated counters
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function count(s) {
+  const to = +s.dataset.to, t0 = performance.now();
+  (function f(t) {
+    const p = Math.min((t - t0) / 1500, 1);
+    s.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US') + '+';
+    if (p < 1) requestAnimationFrame(f);
+  })(t0);
+}
+document.querySelectorAll('.metrics strong').forEach(s => s.dataset.to = parseInt(s.textContent.replace(/\D/g, '')));
+if (!still) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    const s = e.target.querySelector('strong'); if (s && s.dataset.to) count(s);
+  }), { threshold: .15 });
+  document.querySelectorAll('.title,.quote,.post,details,.metrics .grid3>div,.info div,.about .wrap>*').forEach(el => { el.classList.add('rv'); io.observe(el); });
+}
 
-    <!-- Contact Info Section -->
-    <section class="section-padding contact-info-section">
-        <div class="container">
-            <h2 class="section-title">Contact Us</h2>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
-                    <div class="contact-item">
-                        <i class="fa-solid fa-phone"></i>
-                        <h5>Phone</h5>
-                        <p class="text-muted mb-0">*******780</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="contact-item">
-                        <i class="fa-solid fa-envelope"></i>
-                        <h5>Email</h5>
-                        <p class="text-muted mb-0">softwarelabschd@gmail.com</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="contact-item">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <h5>Address</h5>
-                        <p class="text-muted mb-0">#765, Next Appartments, New York</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="contact-item">
-                        <i class="fa-solid fa-clock"></i>
-                        <h5>Office Hours</h5>
-                        <p class="text-muted mb-0">Mon-Fri: 9am - 5pm</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+// contact icons (Font Awesome)
+const ic = { 'Phone': 'phone', 'Email': 'envelope', 'Address': 'location-dot', 'Office Hours': 'clock' };
+document.querySelectorAll('.info h3').forEach(h => h.insertAdjacentHTML('beforebegin', `<i class="fa-solid fa-${ic[h.textContent]}" aria-hidden="true"></i>`));
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                    <p class="mb-0">© 2026 SoftwareLabs. All rights reserved.</p>
-                </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <ul class="footer-links">
-                        <li><a href="#">Privacy</a></li>
-                        <li><a href="#">Terms</a></li>
-                        <li><a href="#">Support</a></li>
-                        <li><a href="#">Contact</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </footer>
+// FAQ: one open at a time
+const fq = [...document.querySelectorAll('.faq details')];
+fq.forEach(d => d.addEventListener('toggle', () => { if (d.open) fq.forEach(o => { if (o !== d) o.open = false; }); }));
 
-    <!-- Standard Bootstrap 5.3.3 JS Bundle (Replaces 11 fragmented JS files) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Vanilla JS for FAQ Chevron Rotation (Replaces jQuery/Mobirise scripts) -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            document.querySelectorAll(".accordion-button").forEach(button => {
-                const icon = button.querySelector(".sign");
-                
-                button.addEventListener("show.bs.collapse", function () {
-                    if (icon) icon.classList.add("rotate");
-                });
+// gallery lightbox
+const lb = document.createElement('div');
+lb.className = 'lb';
+lb.innerHTML = '<img alt=""><button aria-label="Close">×</button>';
+document.body.append(lb);
+document.querySelectorAll('.gallery img').forEach(i => i.addEventListener('click', () => { lb.querySelector('img').src = i.src; lb.classList.add('on'); }));
+lb.addEventListener('click', () => lb.classList.remove('on'));
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
 
-                button.addEventListener("hide.bs.collapse", function () {
-                    if (icon) icon.classList.remove("rotate");
-                });
-            });
-        });
-    </script>
+// mobile menu
+const burger = document.querySelector('.burger'), panel = document.getElementById('panel');
+burger.addEventListener('click', () => {
+  const open = panel.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open);
+});
+panel.addEventListener('click', e => { if (e.target.closest('a')) { panel.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
 
-
-
-
-  <script src="./assets/js/script1.js"></script>
-  <script src="./assets/js/script2.js"></script>
-  <script src="./assets/js/script3.js"></script>
-  <script src="./assets/js/script4.js"></script>
-  <script src="./assets/js/script5.js"></script>
-  <script src="./assets/js/script6.js"></script>
-  <script src="./assets/js/script7.js"></script>
-   <script src="./assets/js/script8.js"></script>
-  <script src="./assets/js/script9.js"></script>
-  <script src="./assets/js/script10.js"></script>
- <script src="./assets/js/script11.js"></script>
+// forms: replace the demo handler with your own endpoint (Formspree, Worker, etc.)
+document.querySelectorAll('form[data-msg]').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault();
+  f.parentElement.querySelector('.note, p.note') ; 
+  (f.querySelector('.note') || f.nextElementSibling).textContent = f.dataset.msg;
+  f.reset();
+}));
+</script>
 </body>
 </html>
