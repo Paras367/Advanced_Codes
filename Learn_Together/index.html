@@ -175,6 +175,56 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--saf
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:100;padding:1rem;cursor:zoom-out}
 .lb.on{display:grid}.lb img{width:auto;max-width:min(92vw,1100px);max-height:88vh;object-fit:contain;border-radius:1rem}
 .lb button{position:absolute;top:1rem;right:1.25rem;background:none;border:0;color:#fff;font-size:2.5rem;cursor:pointer}
+/* ---- Uiverse-style send button (marcelodolza), driven by .sent instead of :focus ---- */
+.button{--primary:var(--red);--n1:#f7f8f7;--n2:#e7e7e7;--r:14px;cursor:pointer;border-radius:var(--r);color:#232323;text-shadow:0 1px 1px rgba(0,0,0,.3);border:0;box-shadow:0 .5px .5px 1px rgba(255,255,255,.2),0 10px 20px rgba(0,0,0,.2),0 4px 5px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;position:relative;transition:.3s;min-width:200px;padding:20px;height:68px;font:600 18px Poppins,sans-serif}
+.button:hover{transform:scale(1.02);box-shadow:0 0 1px 2px rgba(255,255,255,.3),0 15px 30px rgba(0,0,0,.3)}
+.button:active{transform:scale(1)}
+.button::after{content:"";position:absolute;inset:0;border-radius:var(--r);border:2.5px solid transparent;background:linear-gradient(var(--n1),var(--n2)) padding-box,linear-gradient(to bottom,rgba(0,0,0,.1),rgba(0,0,0,.45)) border-box;z-index:0;transition:.4s}
+.button:hover::after{transform:scale(1.05,1.1);box-shadow:inset 0 -1px 3px #fff}
+.button::before{content:"";inset:7px 6px 6px;position:absolute;background:linear-gradient(to top,var(--n1),var(--n2));border-radius:30px;filter:blur(.5px);z-index:2}
+.state{padding-left:29px;z-index:2;display:flex;position:relative}
+.state p{display:flex;align-items:center;justify-content:center}
+.state .icon{position:absolute;left:0;top:0;bottom:0;margin:auto;transform:scale(1.25);transition:.3s;display:flex;align-items:center;justify-content:center}
+.state .icon svg{overflow:visible;filter:drop-shadow(0 1px .6px rgba(0,0,0,.5))}
+.outline{position:absolute;border-radius:inherit;overflow:hidden;z-index:1;opacity:0;transition:opacity .4s;inset:-2px -3.5px}
+.outline::before{content:"";position:absolute;inset:-100%;background:conic-gradient(from 180deg,transparent 60%,#fff 80%,transparent 100%);animation:spin 2s linear infinite;animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.button:hover .outline{opacity:1}.button:hover .outline::before{animation-play-state:running}
+.state p span{display:block;opacity:0;animation:slideDown .8s ease forwards calc(var(--i)*.03s)}
+.button:hover p span{opacity:1;animation:wave .5s ease forwards calc(var(--i)*.02s)}
+.button.sent .state--default p span{opacity:1;animation:disapear .6s ease forwards calc(var(--i)*.03s)}
+@keyframes wave{30%{opacity:1;transform:translateY(4px)}50%{opacity:1;transform:translateY(-3px);color:var(--primary)}100%{opacity:1;transform:none}}
+@keyframes slideDown{0%{opacity:0;transform:translate(5px,-20px) rotate(-90deg);color:var(--primary);filter:blur(5px)}30%{opacity:1;transform:translateY(4px);filter:blur(0)}50%{opacity:1;transform:translateY(-3px)}100%{opacity:1;transform:none}}
+@keyframes disapear{to{opacity:0;transform:translate(5px,20px);color:var(--primary);filter:blur(5px)}}
+.state--default .icon svg{animation:land .6s ease forwards}
+.button:hover .state--default .icon{transform:rotate(45deg) scale(1.25)}
+.button.sent .state--default svg{animation:takeOff .8s linear forwards}
+.button.sent .state--default .icon{transform:rotate(0) scale(1.25)}
+@keyframes takeOff{0%{opacity:1}60%{opacity:1;transform:translateX(70px) rotate(45deg) scale(2)}100%{opacity:0;transform:translateX(160px) rotate(45deg) scale(0)}}
+@keyframes land{0%{transform:translate(-60px,30px) rotate(-50deg) scale(2);opacity:0;filter:blur(3px)}100%{transform:none;opacity:1;filter:blur(0)}}
+.state--default .icon::before{content:"";position:absolute;top:50%;height:2px;width:0;left:-5px;background:linear-gradient(to right,transparent,rgba(0,0,0,.5))}
+.button.sent .state--default .icon::before{animation:contrail .8s linear forwards}
+@keyframes contrail{0%{width:0;opacity:1}8%{width:15px}60%{opacity:.7;width:80px}100%{opacity:0;width:160px}}
+.state--sent{display:none}.state--sent svg{transform:scale(1.25);margin-right:8px}
+.button.sent .state--default{position:absolute}.button.sent .state--sent{display:flex}
+.button.sent .state--sent span{opacity:0;animation:slideDown .8s ease forwards calc(var(--i)*.2s)}
+.button.sent .state--sent .icon svg{opacity:0;animation:appear 1.2s ease forwards .8s}
+@keyframes appear{0%{opacity:0;transform:scale(4) rotate(-40deg);color:var(--primary);filter:blur(4px)}30%{opacity:1;transform:scale(.6);filter:blur(1px)}50%{opacity:1;transform:scale(1.2);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+/* ---- more Uiverse / MotionSites-style touches ---- */
+.hero h1{background:linear-gradient(90deg,#fff,#ffd9a0,#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 8px 24px rgba(0,0,0,.45));animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.glass-row{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:2rem}
+.glass-row span{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);border-radius:50px;padding:.5rem 1.1rem;font-size:.95rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-red{position:relative;overflow:hidden}
+.btn-red::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn-red:hover::after{transform:translateX(120%)}
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(248,150,30,.2),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.spot:hover::after{opacity:1}
+.social a{position:relative}
+.social a::after{content:attr(aria-label);position:absolute;bottom:115%;left:50%;transform:translate(-50%,6px);background:var(--ink);color:#fff;font-size:.8rem;padding:.25rem .6rem;border-radius:.5rem;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+.social a:hover::after{opacity:1;transform:translate(-50%,0)}
+input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(144,190,109,.4)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.track{animation:none}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
@@ -206,6 +256,7 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--saf
       <h1>Learn Loud</h1>
       <p>Where Students and Teachers Unite for Epic Learning Adventures!</p>
       <a class="btn btn-red" href="https://softwarelabs.vercel.app">Get Started</a>
+      <div class="glass-row"><span>🎓 10,000+ students</span><span>🧑‍🏫 500+ teachers</span><span>📚 1,000+ resources</span></div>
     </div>
   </section>
 
