@@ -1,0 +1,66 @@
+
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+
+#pre{position:fixed;inset:0;z-index:999;background:var(--cream);display:grid;place-content:center;justify-items:center;gap:1rem;transition:opacity .6s,visibility .6s}
+#pre.done{opacity:0;visibility:hidden}
+#pre b{font-size:1.7rem;letter-spacing:.06em}
+#pre i{display:flex;gap:.55rem}
+#pre i span{width:14px;height:14px;border-radius:50%;animation:hop .7s ease-in-out infinite alternate}
+#pre i span:nth-child(1){background:var(--saffron)}
+#pre i span:nth-child(2){background:#fff;border:2px solid #ccc;animation-delay:.15s}
+#pre i span:nth-child(3){background:#2e8b57;animation-delay:.3s}
+@keyframes hop{to{transform:translateY(-18px)}}
+
+
+.cur,.cur-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:998;border-radius:50%;transform:translate3d(-100px,-100px,0)}
+.cur{width:38px;height:38px;margin:-19px 0 0 -19px;border:2px solid var(--saffron);transition:width .25s,height .25s,margin .25s,background .25s}
+.cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(248,150,30,.15)}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--saffron)}
+
+
+.aurora,.floats{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora{mix-blend-mode:screen}
+.aurora i{position:absolute;width:45vw;height:45vw;border-radius:50%;filter:blur(80px);opacity:.7;animation:drift 14s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:#f8961e;top:-10%;left:-10%}
+.aurora i:nth-child(2){background:#2e8b57;bottom:-20%;right:-10%;animation-delay:-5s}
+.aurora i:nth-child(3){background:#e53935;top:30%;left:35%;width:30vw;height:30vw;opacity:.4;animation-delay:-9s}
+@keyframes drift{to{transform:translate(12vw,-8vh) scale(1.25)}}
+.floaty{position:absolute;bottom:-10%;left:var(--x);font-size:var(--s,1.6rem);opacity:0;animation:rise var(--d,14s) linear var(--dl,0s) infinite}
+@keyframes rise{10%{opacity:.8}90%{opacity:.5}to{transform:translate(var(--dx,30px),-115vh) rotate(360deg);opacity:0}}
+
+
+.ready .hero .namaste,.ready .hero p,.ready .hero .btn-red,.ready .hero .glass-row,.ready .rot{animation:up .9s cubic-bezier(.2,.8,.2,1) backwards}
+.ready .hero .namaste{animation-delay:.1s}.ready .rot{animation-delay:.6s}.ready .hero p{animation-delay:.8s}.ready .hero .btn-red{animation-delay:1s}.ready .hero .glass-row{animation-delay:1.2s}
+.ready .hero h1{animation:heroIn 1.2s cubic-bezier(.2,.8,.2,1) .25s backwards,shine 6s linear 1.5s infinite}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes heroIn{from{opacity:0;filter:blur(24px);transform:translateY(50px) scale(.94)}}
+.rot{font-size:1.4rem;font-weight:600;margin-bottom:1rem}
+.rot b{display:inline-block;min-width:7ch;color:#ffd9a0;transition:opacity .4s,transform .4s}
+.rot b.out{opacity:0;transform:translateY(-10px)}
+
+
+.title::after{content:"";display:block;height:5px;width:90px;margin:.8rem auto 0;border-radius:9px;background:linear-gradient(90deg,var(--saffron),var(--green));transform:scaleX(0);transition:transform .9s .3s}
+.title.in::after{transform:scaleX(1)}
+
+
+.metrics .grid3>div::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:conic-gradient(from var(--a),var(--saffron),var(--green),#fff,var(--saffron));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 5s linear infinite;pointer-events:none}
+@keyframes rot{to{--a:360deg}}
+
+
+.quote,.post,.info div{position:relative}
+.quote::after,.post::after,.info div::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(248,150,30,.2),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.quote:hover::after,.post:hover::after,.info div:hover::after{opacity:1}
+
+
+.btn{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .6s linear;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:997}
+
+@media(hover:none){.cur,.cur-dot{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .ready .hero *{animation:none!important}
+  .metrics .grid3>div::after,#pre i span{animation:none}
+  .title::after{transform:none}
+}
