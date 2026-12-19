@@ -1,1150 +1,447 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amazon Clone V3- Your One-Stop Shop</title>
-    <link rel="icon" href="assets/favicon.ico">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <!-- Prism.js for syntax highlighting -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet">
-    <style>
-        /* Custom CSS Styles */
-        :root {
-            --amazon-orange: #FF9900;
-            --amazon-blue: #232F3E;
-            --amazon-light-blue: #37475A;
-            --amazon-yellow: #FEBD69;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Clone V4 - Your One-Stop Shop</title>
+<link rel="icon" href="assets/favicon.ico">
+<script>try{var th=localStorage.getItem('theme');if(th)document.documentElement.setAttribute('data-bs-theme',th)}catch(e){}</script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet">
+<style>
+:root{--amazon-orange:#FF9900;--amazon-blue:#232F3E;--amazon-light-blue:#37475A;--amazon-yellow:#FEBD69;--bg:#f8f9fa;--card:#fff;--muted:#666}
+[data-bs-theme=dark]{--bg:#0f1115;--card:#1b1f27;--muted:#9aa0aa}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Amazon Ember',Arial,sans-serif;background:var(--bg);transition:background .3s}
+html{scroll-behavior:smooth}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--amazon-orange);z-index:10000}
+#topBtn{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border:0;border-radius:50%;background:var(--amazon-orange);color:var(--amazon-blue);opacity:0;pointer-events:none;transition:.3s;z-index:999}
+#topBtn.show{opacity:1;pointer-events:auto}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9998}
 
-        body {
-            font-family: 'Amazon Ember', Arial, sans-serif;
-            background-color: #f8f9fa;
-        }
+.navbar-amazon{background-color:var(--amazon-blue)!important;padding:.5rem 0}
+.search-container{flex-grow:1;max-width:600px;margin:0 1rem}
+.search-bar{border-radius:4px 0 0 4px;padding:.75rem;border:2px solid var(--amazon-orange)}
+.search-btn{background:var(--amazon-orange);border:none;padding:.75rem 1rem;border-radius:0 4px 4px 0;color:var(--amazon-blue);transition:.3s}
+.search-btn:hover{background:#e68900;transform:translateY(-1px)}
+.nav-link{color:#fff!important;transition:color .3s;cursor:pointer}
+.nav-link:hover{color:var(--amazon-orange)!important}
+.cart-badge{background:var(--amazon-orange);color:var(--amazon-blue);border-radius:50%;padding:.2rem .5rem;font-size:.8rem;position:absolute;top:-8px;right:-8px;font-family:Arial}
+.pulse{animation:pulse .5s ease-in-out}
+@keyframes pulse{50%{transform:scale(1.4)}}
 
-        /* Navigation Styles */
-        .navbar-amazon {
-            background-color: var(--amazon-blue) !important;
-            padding: 0.5rem 0;
-        }
+.hero-carousel{margin-bottom:2rem}
+.carousel-item img{width:100%;height:400px;object-fit:cover}
+.carousel-caption{background:rgba(35,47,62,.65);border-radius:8px;padding:1rem}
 
-        .navbar-brand img {
-            height: 35px;
-            filter: brightness(0) invert(1);
-        }
+.deal-strip{background:linear-gradient(90deg,var(--amazon-blue),var(--amazon-light-blue));color:#fff;border-radius:8px;padding:1rem 1.5rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+.deal-strip b{color:var(--amazon-yellow);font-variant-numeric:tabular-nums;font-size:1.3rem}
 
-        .search-container {
-            flex-grow: 1;
-            max-width: 600px;
-            margin: 0 1rem;
-        }
+.product-card,.category-card{background:var(--card);border-radius:8px;padding:1rem;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:box-shadow .3s,transform .15s;position:relative;overflow:hidden}
+.product-card::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .5s;pointer-events:none}
+.product-card:hover::before{left:100%}
+.product-card:hover,.category-card:hover{box-shadow:0 8px 25px rgba(0,0,0,.2)}
+.category-card{text-align:center;cursor:pointer;padding:1.5rem}
+.category-card:hover{transform:translateY(-3px)}
+.category-card.active{outline:3px solid var(--amazon-orange)}
+.category-icon{font-size:3rem;color:var(--amazon-orange);margin-bottom:1rem}
+.product-image{width:100%;height:200px;object-fit:cover;border-radius:4px;margin-bottom:1rem;transition:transform .3s}
+.product-card:hover .product-image{transform:scale(1.05)}
+.product-title{font-size:1rem;font-weight:500;color:#0066c0;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:.5rem}
+.product-title:hover{color:#c7511f;text-decoration:underline}
+[data-bs-theme=dark] .product-title{color:#6ab0ff}
+.product-price{font-size:1.25rem;font-weight:bold;color:#B12704;margin-bottom:.5rem}
+[data-bs-theme=dark] .product-price{color:#ff7a59}
+.original-price{text-decoration:line-through;color:var(--muted);font-size:.9rem;margin-left:.5rem;font-weight:normal}
+.rating{display:flex;align-items:center;margin-bottom:1rem}
+.stars{color:var(--amazon-orange);margin-right:.5rem}
+.rating-count{color:#0066c0;font-size:.9rem}
+.wish{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:#999;z-index:2;transition:.3s}
+.wish.on{color:#e53935}
+.wish:hover{transform:scale(1.15)}
+.discount-badge{position:absolute;top:12px;left:12px;background:#B12704;color:#fff;font-size:.8rem;padding:.15rem .5rem;border-radius:4px;z-index:2}
 
-        .search-bar {
-            border-radius: 4px 0 0 4px;
-            border: none;
-            padding: 0.75rem;
-            border: 2px solid var(--amazon-orange);
-        }
+.add-to-cart{background:var(--amazon-yellow);border:1px solid #a88734;padding:.5rem 1rem;border-radius:20px;color:var(--amazon-blue);font-weight:500;transition:.3s;width:100%}
+.add-to-cart:hover{background:#f0c14b;transform:translateY(-2px);box-shadow:0 4px 8px rgba(0,0,0,.2)}
+.buy-now{background:var(--amazon-orange);border:1px solid #e47911;color:#fff;margin-top:.5rem;border-radius:20px;width:100%}
+.buy-now:hover{background:#e47911;color:#fff}
+.fancy-btn{position:relative;overflow:hidden;background:var(--amazon-orange);color:#fff;border:0;border-radius:30px;padding:.8rem 1.2rem;font-weight:600;transition:.3s}
+.fancy-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.fancy-btn:hover::after{transform:translateX(120%)}
+.fancy-btn i{display:inline-block;transition:transform .8s,opacity .8s}
+.fancy-btn.sent i{transform:translate(120px,-30px) rotate(45deg);opacity:0}
 
-        .search-btn {
-            background-color: var(--amazon-orange);
-            border: none;
-            padding: 0.75rem 1rem;
-            border-radius: 0 4px 4px 0;
-            color: var(--amazon-blue);
-            transition: all 0.3s ease;
-        }
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
 
-        .search-btn:hover {
-            background-color: #e68900;
-            transform: translateY(-1px);
-        }
-
-        .nav-link {
-            color: white !important;
-            transition: color 0.3s ease;
-        }
-
-        .nav-link:hover {
-            color: var(--amazon-orange) !important;
-        }
-
-        .cart-badge {
-            background-color: var(--amazon-orange);
-            color: var(--amazon-blue);
-            border-radius: 50%;
-            padding: 0.2rem 0.5rem;
-            font-size: 0.8rem;
-            position: absolute;
-            top: -8px;
-            right: -8px;
-        }
-
-        /* Hero Carousel */
-        .hero-carousel {
-            margin-bottom: 2rem;
-        }
-
-        .carousel-item img {
-            width: 100%;
-            height: 400px;
-            object-fit: cover;
-        }
-
-        /* Product Cards */
-        .product-card {
-            background: white;
-            border-radius: 8px;
-            padding: 1rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-        }
-
-        .product-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-            transition: left 0.5s;
-        }
-
-        .product-card:hover::before {
-            left: 100%;
-        }
-
-        .product-image {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 4px;
-            margin-bottom: 1rem;
-            transition: transform 0.3s ease;
-        }
-
-        .product-card:hover .product-image {
-            transform: scale(1.05);
-        }
-
-        .product-title {
-            font-size: 1rem;
-            font-weight: 500;
-            color: #0066c0;
-            text-decoration: none;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            margin-bottom: 0.5rem;
-        }
-
-        .product-title:hover {
-            color: #c7511f;
-            text-decoration: underline;
-        }
-
-        .product-price {
-            font-size: 1.25rem;
-            font-weight: bold;
-            color: #B12704;
-            margin-bottom: 0.5rem;
-        }
-
-        .original-price {
-            text-decoration: line-through;
-            color: #666;
-            font-size: 0.9rem;
-            margin-left: 0.5rem;
-        }
-
-        .rating {
-            display: flex;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-
-        .stars {
-            color: var(--amazon-orange);
-            margin-right: 0.5rem;
-        }
-
-        .rating-count {
-            color: #0066c0;
-            font-size: 0.9rem;
-        }
-
-        .add-to-cart {
-            background-color: var(--amazon-yellow);
-            border: 1px solid #a88734;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            color: var(--amazon-blue);
-            font-weight: 500;
-            transition: all 0.3s ease;
-            width: 100%;
-        }
-
-        .add-to-cart:hover {
-            background-color: #f0c14b;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        }
-
-        .buy-now {
-            background-color: var(--amazon-orange);
-            border: 1px solid #e47911;
-            color: white;
-            margin-top: 0.5rem;
-        }
-
-        .buy-now:hover {
-            background-color: #e47911;
-        }
-
-        /* Categories */
-        .category-card {
-            background: white;
-            border-radius: 8px;
-            padding: 1.5rem;
-            text-align: center;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        .category-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-        }
-
-        .category-icon {
-            font-size: 3rem;
-            color: var(--amazon-orange);
-            margin-bottom: 1rem;
-        }
-
-        /* Code Highlighting Section */
-        .code-section {
-            background: #f8f9fa;
-            padding: 2rem;
-            margin: 2rem 0;
-            border-radius: 8px;
-            border-left: 4px solid var(--amazon-orange);
-        }
-
-        /* Footer */
-        .footer {
-            background-color: var(--amazon-blue);
-            color: white;
-            padding: 3rem 0 1rem;
-            margin-top: 4rem;
-        }
-
-        .footer h5 {
-            color: var(--amazon-orange);
-            margin-bottom: 1rem;
-        }
-
-        .footer a {
-            color: #ccc;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer a:hover {
-            color: var(--amazon-orange);
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-in-up {
-            animation: fadeInUp 0.6s ease forwards;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .search-container {
-                margin: 0.5rem 0;
-                max-width: 100%;
-            }
-            
-            .product-card {
-                margin-bottom: 1rem;
-            }
-        }
-
-        /* Loading Animation */
-        .loading {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border: 3px solid #f3f3f3;
-            border-top: 3px solid var(--amazon-orange);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Toast Notification */
-        .toast-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 9999;
-        }
-
-        .custom-toast {
-            background-color: var(--amazon-blue);
-            color: white;
-            border-left: 4px solid var(--amazon-orange);
-        }
-    </style>
+.code-section{background:var(--card);padding:2rem;margin:2rem auto;border-radius:8px;border-left:4px solid var(--amazon-orange)}
+.footer{background:var(--amazon-blue);color:#fff;padding:3rem 0 1rem;margin-top:4rem}
+.footer h5{color:var(--amazon-orange);margin-bottom:1rem}
+.footer a{color:#ccc;text-decoration:none;transition:color .3s}
+.footer a:hover{color:var(--amazon-orange)}
+.toast-container{position:fixed;top:20px;right:20px;z-index:9999}
+.custom-toast{background:var(--amazon-blue);color:#fff;border-left:4px solid var(--amazon-orange);animation:fadeIn .4s;margin-bottom:.5rem}
+@keyframes fadeIn{from{opacity:0;transform:translateX(30px)}}
+@media(max-width:768px){.search-container{margin:.5rem 0;max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-amazon">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">
-                <i class="fab fa-amazon" style="font-size: 2rem; color: white;"></i>
-            </a>
-            
-            <div class="search-container d-flex">
-                <input type="text" class="form-control search-bar" placeholder="Search Amazon v3.1" id="searchInput">
-                <button class="btn search-btn" type="button" onclick="searchProducts()">
-                    <i class="fas fa-search"></i>
-                </button>
-            </div>
+<div id="bar"></div>
+<canvas id="confetti"></canvas>
+<button id="topBtn" aria-label="Back to top" onclick="scrollTo({top:0})"><i class="fas fa-arrow-up"></i></button>
 
-            <div class="d-flex align-items-center">
-                <a class="nav-link me-3" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">
-                    <i class="fas fa-user"></i> Sign In
-                </a>
-                <a class="nav-link me-3" href="#" onclick="toggleCart()">
-                    <i class="fas fa-shopping-cart position-relative">
-                        <span class="cart-badge" id="cartCount">0</span>
-                    </i>
-                    Cart
-                </a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Toast Container -->
-    <div class="toast-container"></div>
-
-    <!-- Hero Carousel -->
-    <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
-        <div class="carousel-indicators">
-            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
-            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
-            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
-        </div>
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=400&fit=crop" class="d-block w-100" alt="Electronics Sale">
-                <div class="carousel-caption d-none d-md-block">
-                    <h5>Electronics Super Sale</h5>
-                    <p>Up to 70% off on latest gadgets</p>
-                </div>
-            </div>
-            <div class="carousel-item">
-                <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200&h=400&fit=crop" class="d-block w-100" alt="Fashion Collection">
-                <div class="carousel-caption d-none d-md-block">
-                    <h5>Fashion Collection</h5>
-                    <p>Discover the latest trends</p>
-                </div>
-            </div>
-            <div class="carousel-item">
-                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=400&fit=crop" class="d-block w-100" alt="Home & Kitchen">
-                <div class="carousel-caption d-none d-md-block">
-                    <h5>Home & Kitchen</h5>
-                    <p>Transform your living space</p>
-                </div>
-            </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon"></span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon"></span>
-        </button>
+<nav class="navbar navbar-expand-lg navbar-amazon">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#"><i class="fab fa-amazon" style="font-size:2rem;color:white"></i></a>
+    <div class="search-container d-flex">
+      <input type="text" class="form-control search-bar" placeholder="Search Amazon v4 (press / or Ctrl+K)" id="searchInput">
+      <button class="btn search-btn" type="button" onclick="searchProducts()"><i class="fas fa-search"></i></button>
     </div>
-
-    <!-- Categories Section -->
-    <div class="container my-5">
-        <h2 class="mb-4">Shop by Categories</h2>
-        <div class="row">
-            <div class="col-md-2 col-6 mb-3">
-                <div class="category-card" onclick="filterByCategory('electronics')">
-                    <div class="category-icon">
-                        <i class="fas fa-laptop"></i>
-                    </div>
-                    <h6>Electronics</h6>
-                </div>
-            </div>
-            <div class="col-md-2 col-6 mb-3">
-                <div class="category-card" onclick="filterByCategory('clothing')">
-                    <div class="category-icon">
-                        <i class="fas fa-tshirt"></i>
-                    </div>
-                    <h6>Clothing</h6>
-                </div>
-            </div>
-            <div class="col-md-2 col-6 mb-3">
-                <div class="category-card" onclick="filterByCategory('home')">
-                    <div class="category-icon">
-                        <i class="fas fa-home"></i>
-                    </div>
-                    <h6>Home & Garden</h6>
-                </div>
-            </div>
-            <div class="col-md-2 col-6 mb-3">
-                <div class="category-card" onclick="filterByCategory('books')">
-                    <div class="category-icon">
-                        <i class="fas fa-book"></i>
-                    </div>
-                    <h6>Books</h6>
-                </div>
-            </div>
-            <div class="col-md-2 col-6 mb-3">
-                <div class="category-card" onclick="filterByCategory('sports')">
-                    <div class="category-icon">
-                        <i class="fas fa-dumbbell"></i>
-                    </div>
-                    <h6>Sports</h6>
-                </div>
-            </div>
-            <div class="col-md-2 col-6 mb-3">
-                <div class="category-card" onclick="filterByCategory('toys')">
-                    <div class="category-icon">
-                        <i class="fas fa-gamepad"></i>
-                    </div>
-                    <h6>Toys & Games</h6>
-                </div>
-            </div>
-        </div>
+    <div class="d-flex align-items-center">
+      <a class="nav-link me-3" onclick="toggleTheme()" title="Dark mode"><i class="fas fa-moon" id="themeIcon"></i></a>
+      <a class="nav-link me-3" onclick="showWishlist()" title="Wishlist"><i class="fas fa-heart position-relative"><span class="cart-badge" id="wishCount">0</span></i></a>
+      <a class="nav-link me-3" href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="fas fa-user"></i> <span id="userName">Sign In</span></a>
+      <a class="nav-link me-3" onclick="toggleCart()"><i class="fas fa-shopping-cart position-relative"><span class="cart-badge" id="cartCount">0</span></i> Cart</a>
     </div>
+  </div>
+</nav>
 
-    <!-- Products Section -->
-    <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2>Featured Products</h2>
-            <div class="d-flex gap-2">
-                <button class="btn btn-outline-secondary" onclick="sortProducts('price-low')">Price: Low to High</button>
-                <button class="btn btn-outline-secondary" onclick="sortProducts('price-high')">Price: High to Low</button>
-                <button class="btn btn-outline-secondary" onclick="sortProducts('rating')">By Rating</button>
-            </div>
-        </div>
-        <div class="row" id="productsContainer">
-            <!-- Products will be loaded here by JavaScript -->
-        </div>
+<div class="toast-container"></div>
+
+<div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=400&fit=crop" alt="Electronics Sale"><div class="carousel-caption d-none d-md-block"><h5>Electronics Super Sale</h5><p>Up to 70% off on latest gadgets</p><button class="btn buy-now w-auto px-4" onclick="filterByCategory('electronics')">Shop now</button></div></div>
+    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200&h=400&fit=crop" alt="Fashion Collection"><div class="carousel-caption d-none d-md-block"><h5>Fashion Collection</h5><p>Discover the latest trends</p><button class="btn buy-now w-auto px-4" onclick="filterByCategory('clothing')">Shop now</button></div></div>
+    <div class="carousel-item"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=400&fit=crop" alt="Home & Kitchen"><div class="carousel-caption d-none d-md-block"><h5>Home & Kitchen</h5><p>Transform your living space</p><button class="btn buy-now w-auto px-4" onclick="filterByCategory('home')">Shop now</button></div></div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+</div>
+
+<div class="container my-5">
+  <div class="deal-strip mb-5"><div><i class="fas fa-bolt me-2 text-warning"></i><strong>Deal of the Day</strong> · Free shipping over $100 · Coupon <b>SAVE10</b></div><div>Ends in <b id="dealTimer">00:00:00</b></div></div>
+  <h2 class="mb-4">Shop by Categories</h2>
+  <div class="row" id="categoryRow"></div>
+</div>
+
+<div class="container" id="products">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h2>Featured Products</h2>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-outline-secondary" onclick="sortProducts('price-low')">Price: Low to High</button>
+      <button class="btn btn-outline-secondary" onclick="sortProducts('price-high')">Price: High to Low</button>
+      <button class="btn btn-outline-secondary" onclick="sortProducts('rating')">By Rating</button>
+      <button class="btn btn-outline-danger" onclick="resetFilters()">Reset</button>
     </div>
+  </div>
+  <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+    <label for="priceRange" class="mb-0">Max price: <b>$<span id="priceVal">200</span></b></label>
+    <input type="range" class="form-range" id="priceRange" min="10" max="200" value="200" style="max-width:260px" oninput="setMaxPrice(this.value)">
+    <span class="text-muted ms-auto" id="resultInfo"></span>
+  </div>
+  <div class="row" id="productsContainer"></div>
+</div>
 
-    <!-- Code Highlighting Section -->
-    <div class="container code-section">
-        <h3>Product Database Structure</h3>
-        <p>Our products are managed through a JSON-based system for easy updates:</p>
-        <pre><code class="language-javascript">
-// Example Product Structure
-const products = [
-    {
-        id: 1,
-        title: "Wireless Bluetooth Headphones",
-        price: 79.99,
-        originalPrice: 99.99,
-        image: "headphones.jpg",
-        category: "electronics",
-        rating: 4.5,
-        reviews: 1234,
-        description: "High-quality wireless headphones with noise cancellation"
-    }
+<div class="container code-section">
+  <h3>Product Database Structure</h3>
+  <p>Our products are managed through a JSON-based system for easy updates:</p>
+  <pre><code class="language-javascript">const products = [
+  { id: 1, title: "Wireless Bluetooth Headphones", price: 79.99, originalPrice: 99.99,
+    category: "electronics", rating: 4.5, reviews: 1234 }
 ];
 
-// Add to Cart Function
 function addToCart(productId) {
-    const product = products.find(p => p.id === productId);
-    cart.push(product);
-    updateCartUI();
-    showNotification(`${product.title} added to cart!`);
+  const product = products.find(p => p.id === productId);
+  cart.push({ ...product, quantity: 1 });
+  updateCartUI();
+}</code></pre>
+</div>
+
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title">Sign In</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><form onsubmit="signIn();return false">
+      <div class="mb-3"><label for="email" class="form-label">Email</label><input type="email" class="form-control" id="email"></div>
+      <div class="mb-3"><label for="password" class="form-label">Password</label><input type="password" class="form-control" id="password"></div>
+    </form></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button><button type="button" class="btn add-to-cart w-auto" onclick="signIn()">Sign In</button></div>
+  </div></div>
+</div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartSidebar">
+  <div class="offcanvas-header"><h5 class="offcanvas-title">Shopping Cart</h5><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+  <div class="offcanvas-body">
+    <div id="cartItems"></div>
+    <div id="shipBar" class="mt-3"></div>
+    <div class="input-group mt-3"><input id="couponInput" class="form-control" placeholder="Coupon (try SAVE10)"><button class="btn btn-outline-secondary" onclick="applyCoupon()">Apply</button></div>
+    <div class="mt-3">
+      <div class="d-flex justify-content-between"><span>Subtotal</span><span>$<span id="cartSub">0.00</span></span></div>
+      <div class="d-flex justify-content-between text-success"><span>Discount</span><span>-$<span id="cartDisc">0.00</span></span></div>
+      <h5 class="mt-2">Total: $<span id="cartTotal">0.00</span></h5>
+      <button class="fancy-btn w-100 mt-2" id="checkoutBtn" onclick="checkout()"><i class="fas fa-paper-plane me-2"></i><span>Proceed to Checkout</span></button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-3"><h5>Get to Know Us</h5><ul class="list-unstyled"><li><a href="#">About Amazon Clone</a></li><li><a href="#">Careers</a></li><li><a href="#">Press Releases</a></li><li><a href="#">Amazon Science</a></li></ul></div>
+      <div class="col-md-3"><h5>Make Money with Us</h5><ul class="list-unstyled"><li><a href="#">Sell on Amazon Clone</a></li><li><a href="#">Sell Your Apps</a></li><li><a href="#">Become an Affiliate</a></li><li><a href="#">Advertise Your Products</a></li></ul></div>
+      <div class="col-md-3"><h5>Amazon Clone Payment Products</h5><ul class="list-unstyled"><li><a href="#">Amazon Clone Rewards Visa</a></li><li><a href="#">Amazon Clone Store Card</a></li><li><a href="#">Amazon Clone Business Card</a></li><li><a href="#">Shop with Points</a></li></ul></div>
+      <div class="col-md-3"><h5>Let Us Help You</h5><ul class="list-unstyled"><li><a href="#">Your Account</a></li><li><a href="#">Your Orders</a></li><li><a href="#">Shipping Rates & Policies</a></li><li><a href="#">Returns & Replacements</a></li></ul></div>
+    </div>
+    <hr class="my-4">
+    <div class="text-center"><p>&copy; 2026 <a href="https://softwarelabs.vercel.app" target="_blank">SoftwareLabs</a>. Built with modern web technologies.</p></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script>
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+const products = [
+  [1,"Wireless Bluetooth Headphones - Premium Sound Quality",79.99,99.99,"headphones.jpg","electronics",4.5,1234,"High-quality wireless headphones with noise cancellation"],
+  [2,"Smartphone Case - Ultra Protection",24.99,34.99,"phone_case.jpg","electronics",4.3,892,"Durable protection for your smartphone"],
+  [3,"Men's Cotton T-Shirt - Comfortable Fit",19.99,29.99,"men_Tshirt.jpg","clothing",4.7,2156,"Premium cotton t-shirt for everyday wear"],
+  [4,"Coffee Maker - Programmable 12-Cup",89.99,119.99,"Coffee_Maker.jpg","home",4.4,567,"Programmable coffee maker with auto shut-off"],
+  [5,"Fitness Tracker - Heart Rate Monitor",149.99,199.99,"Fitness_Tracker.jpg","sports",4.6,1789,"Advanced fitness tracking with heart rate monitoring"],
+  [6,"Best Seller Novel - Adventure Series",14.99,19.99,"Adventure_Series.jpg","books",4.8,3421,"Thrilling adventure novel from bestselling author"],
+  [7,"Gaming Mouse - RGB Lighting",59.99,79.99,"Gaming_Mouse.jpg","electronics",4.5,945,"High-precision gaming mouse with customizable RGB"],
+  [8,"Board Game - Strategy Adventure",34.99,49.99,"Board_Game.jpg","toys",4.7,678,"Exciting strategy board game for family fun"],
+  [9,"Yoga Mat - Non-Slip Premium",39.99,54.99,"Yoga_Mat.jpg","sports",4.6,1234,"High-quality non-slip yoga mat for all exercises"],
+  [10,"Kitchen Knife Set - Professional Grade",129.99,179.99,"Knife_Set.jpg","home",4.8,456,"Professional kitchen knife set with wooden block"],
+  [11,"Wireless Earbuds - True Wireless",99.99,129.99,"EarPods.jpg","electronics",4.4,2134,"True wireless earbuds with charging case"],
+  [12,"Women's Running Shoes - Lightweight",89.99,119.99,"Women_Running_Shoes.jpg","clothing",4.5,1876,"Comfortable lightweight running shoes for women"]
+].map(([id,title,price,originalPrice,img,category,rating,reviews,description]) => ({id,title,price,originalPrice,image:'assets/images/'+img,category,rating,reviews,description}));
+
+const categories = [['electronics','fa-laptop','Electronics'],['clothing','fa-tshirt','Clothing'],['home','fa-home','Home & Garden'],['books','fa-book','Books'],['sports','fa-dumbbell','Sports'],['toys','fa-gamepad','Toys & Games']];
+const EMOJI = {electronics:'🎧',clothing:'👕',home:'🏠',books:'📚',sports:'🏋️',toys:'🎲'};
+const ph = c => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#37475A"/><text x="200" y="185" font-size="110" text-anchor="middle">${EMOJI[c]}</text></svg>`);
+
+let cart = load('cart', []), wish = load('wish', []), coupon = load('coupon', '');
+const state = { cat: 'all', q: '', sort: 'featured', max: 200 };
+const $ = id => document.getElementById(id);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  $('categoryRow').innerHTML = categories.map(([k, i, n]) => `<div class="col-md-2 col-6 mb-3"><div class="category-card reveal" data-cat="${k}" onclick="filterByCategory('${k}')"><div class="category-icon"><i class="fas ${i}"></i></div><h6>${n}</h6></div></div>`).join('');
+  document.querySelectorAll('.category-card').forEach(el => io.observe(el));
+  setTheme(document.documentElement.getAttribute('data-bs-theme'));
+  render(); updateCartUI(); updateWishCount(); tickDeal(); setInterval(tickDeal, 1000);
+  const u = load('user', ''); if (u) $('userName').textContent = u;
+  if (window.Prism) Prism.highlightAll();
+});
+
+function applyFilters() {
+  const list = products.filter(p =>
+    (state.cat === 'all' || (state.cat === 'wish' ? wish.includes(p.id) : p.category === state.cat)) &&
+    p.price <= state.max &&
+    (!state.q || (p.title + p.description + p.category).toLowerCase().includes(state.q)));
+  const by = { 'price-low': (a, b) => a.price - b.price, 'price-high': (a, b) => b.price - a.price, rating: (a, b) => b.rating - a.rating }[state.sort];
+  return by ? list.sort(by) : list;
 }
-        </code></pre>
-    </div>
 
-    <!-- Login Modal -->
-    <div class="modal fade" id="loginModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Sign In</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <form>
-                        <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="email">
-                        </div>
-                        <div class="mb-3">
-                            <label for="password" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="password">
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn add-to-cart">Sign In</button>
-                </div>
-            </div>
+function render() {
+  const list = applyFilters(), box = $('productsContainer');
+  box.innerHTML = list.length ? '' : '<div class="col-12 text-center"><h4>No products found</h4></div>';
+  list.forEach(p => box.appendChild(createProductCard(p)));
+  $('resultInfo').textContent = `${list.length} of ${products.length} products`;
+  document.querySelectorAll('.category-card').forEach(c => c.classList.toggle('active', c.dataset.cat === state.cat));
+}
+
+function createProductCard(p) {
+  const col = document.createElement('div');
+  col.className = 'col-lg-3 col-md-4 col-sm-6 mb-4';
+  const discount = Math.round((p.originalPrice - p.price) / p.originalPrice * 100);
+  col.innerHTML = `
+    <div class="product-card reveal">
+      <span class="discount-badge">-${discount}%</span>
+      <button class="wish ${wish.includes(p.id) ? 'on' : ''}" aria-label="Wishlist" onclick="toggleWish(${p.id}, this)"><i class="fas fa-heart"></i></button>
+      <img src="${p.image}" alt="${p.title}" class="product-image" loading="lazy" onerror="this.onerror=null;this.src=ph('${p.category}')">
+      <a href="#" class="product-title">${p.title}</a>
+      <div class="rating"><div class="stars">${generateStars(p.rating)}</div><span class="rating-count">(${p.reviews.toLocaleString()})</span></div>
+      <div class="product-price">$${p.price}<span class="original-price">$${p.originalPrice}</span></div>
+      <button class="btn add-to-cart" onclick="addToCart(${p.id})"><i class="fas fa-cart-plus me-2"></i>Add to Cart</button>
+      <button class="btn buy-now" onclick="buyNow(${p.id})"><i class="fas fa-bolt me-2"></i>Buy Now</button>
+    </div>`;
+  const card = col.firstElementChild;
+  io.observe(card);
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = `perspective(800px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-5px)`;
+  });
+  card.addEventListener('mouseleave', () => card.style.transform = '');
+  return col;
+}
+
+function generateStars(rating) {
+  let s = '';
+  for (let i = 0; i < Math.floor(rating); i++) s += '<i class="fas fa-star"></i>';
+  if (rating % 1) s += '<i class="fas fa-star-half-alt"></i>';
+  for (let i = 0; i < 5 - Math.ceil(rating); i++) s += '<i class="far fa-star"></i>';
+  return s;
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id), item = cart.find(x => x.id === id);
+  if (item) item.quantity++; else cart.push({ ...p, quantity: 1 });
+  save('cart', cart); updateCartUI();
+  showToast(`${p.title} added to cart!`, 'success');
+  const icon = document.querySelector('.fa-shopping-cart');
+  icon.classList.remove('pulse'); void icon.offsetWidth; icon.classList.add('pulse');
+}
+function buyNow(id) { addToCart(id); toggleCart(); }
+
+function updateCartUI() {
+  $('cartCount').textContent = cart.reduce((t, i) => t + i.quantity, 0);
+  const box = $('cartItems');
+  const sub = cart.reduce((t, i) => t + i.price * i.quantity, 0);
+  const disc = coupon === 'SAVE10' ? sub * .1 : 0;
+  box.innerHTML = cart.length ? cart.map(i => `
+    <div class="d-flex align-items-center mb-3 p-2 border-bottom">
+      <img src="${i.image}" alt="" style="width:60px;height:60px;object-fit:cover;border-radius:4px" onerror="this.onerror=null;this.src=ph('${i.category}')">
+      <div class="ms-3 flex-grow-1">
+        <h6 class="mb-1" style="font-size:.9rem">${i.title.substring(0, 30)}...</h6>
+        <div class="d-flex align-items-center">
+          <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${i.id},-1)">-</button>
+          <span class="mx-2">${i.quantity}</span>
+          <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${i.id},1)">+</button>
+          <button class="btn btn-sm btn-outline-danger ms-auto" onclick="removeFromCart(${i.id})"><i class="fas fa-trash"></i></button>
         </div>
-    </div>
+        <small class="text-muted">$${i.price} each</small>
+      </div>
+    </div>`).join('') : '<p class="text-center text-muted">Your cart is empty</p>';
+  const left = 100 - sub;
+  $('shipBar').innerHTML = sub ? `<small>${left > 0 ? `Add <b>$${left.toFixed(2)}</b> more for free shipping` : '<b class="text-success">You get free shipping!</b>'}</small><div class="progress mt-1" style="height:8px"><div class="progress-bar bg-warning" style="width:${Math.min(100, sub)}%"></div></div>` : '';
+  $('cartSub').textContent = sub.toFixed(2);
+  $('cartDisc').textContent = disc.toFixed(2);
+  $('cartTotal').textContent = (sub - disc).toFixed(2);
+}
 
-    <!-- Cart Sidebar -->
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartSidebar">
-        <div class="offcanvas-header">
-            <h5 class="offcanvas-title">Shopping Cart</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
-        </div>
-        <div class="offcanvas-body">
-            <div id="cartItems">
-                <!-- Cart items will be loaded here -->
-            </div>
-            <div class="mt-3">
-                <h5>Total: $<span id="cartTotal">0.00</span></h5>
-                <button class="btn buy-now w-100 mt-2">Proceed to Checkout</button>
-            </div>
-        </div>
-    </div>
+function updateQuantity(id, d) {
+  const i = cart.find(x => x.id === id); if (!i) return;
+  i.quantity += d;
+  if (i.quantity <= 0) return removeFromCart(id);
+  save('cart', cart); updateCartUI();
+}
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  save('cart', cart); updateCartUI(); showToast('Item removed from cart', 'warning');
+}
+function toggleCart() { bootstrap.Offcanvas.getOrCreateInstance($('cartSidebar')).show(); }
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-3">
-                    <h5>Get to Know Us</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#">About Amazon Clone</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">Press Releases</a></li>
-                        <li><a href="#">Amazon Science</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-3">
-                    <h5>Make Money with Us</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#">Sell on Amazon Clone</a></li>
-                        <li><a href="#">Sell Your Apps</a></li>
-                        <li><a href="#">Become an Affiliate</a></li>
-                        <li><a href="#">Advertise Your Products</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-3">
-                    <h5>Amazon Clone Payment Products</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#">Amazon Clone Rewards Visa</a></li>
-                        <li><a href="#">Amazon Clone Store Card</a></li>
-                        <li><a href="#">Amazon Clone Business Card</a></li>
-                        <li><a href="#">Shop with Points</a></li>
-                    </ul>
-                </div>
-                <div class="col-md-3">
-                    <h5>Let Us Help You</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#">Your Account</a></li>
-                        <li><a href="#">Your Orders</a></li>
-                        <li><a href="#">Shipping Rates & Policies</a></li>
-                        <li><a href="#">Returns & Replacements</a></li>
-                    </ul>
-                </div>
-            </div>
-            <hr class="my-4">
-            <div class="text-center">
-                <p>&copy; 2025 <a href="https://softwarelabs.lovable.app" target="_blank">SoftwareLabs</a>. Built with modern web technologies.</p>
+function applyCoupon() {
+  const c = $('couponInput').value.trim().toUpperCase();
+  if (c === 'SAVE10') { coupon = c; save('coupon', c); updateCartUI(); showToast('Coupon applied: 10% off', 'success'); }
+  else showToast('Invalid coupon code', 'warning');
+}
 
-            </div>
-        </div>
-    </footer>
+function checkout() {
+  if (!cart.length) return showToast('Your cart is empty', 'warning');
+  const btn = $('checkoutBtn');
+  btn.classList.add('sent'); btn.querySelector('span').textContent = 'Order placed!';
+  confetti();
+  setTimeout(() => {
+    cart = []; coupon = ''; save('cart', cart); save('coupon', '');
+    updateCartUI(); btn.classList.remove('sent'); btn.querySelector('span').textContent = 'Proceed to Checkout';
+    showToast('Thank you for your order!', 'success');
+  }, 2200);
+}
 
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
-    
-    <script>
-        // Product Database (JSON-based for easy updates)
-        const products = [
-            {
-                id: 1,
-                title: "Wireless Bluetooth Headphones - Premium Sound Quality",
-                price: 79.99,
-                originalPrice: 99.99,
-                image: "assets/images/headphones.jpg",
-                category: "electronics",
-                rating: 4.5,
-                reviews: 1234,
-                description: "High-quality wireless headphones with noise cancellation"
-            },
-            {
-                id: 2,
-                title: "Smartphone Case - Ultra Protection",
-                price: 24.99,
-                originalPrice: 34.99,
-                image: "assets/images/phone_case.jpg",
-                category: "electronics",
-                rating: 4.3,
-                reviews: 892,
-                description: "Durable protection for your smartphone"
-            },
-            {
-                id: 3,
-                title: "Men's Cotton T-Shirt - Comfortable Fit",
-                price: 19.99,
-                originalPrice: 29.99,
-                image: "assets/images/men_Tshirt.jpg",
-                category: "clothing",
-                rating: 4.7,
-                reviews: 2156,
-                description: "Premium cotton t-shirt for everyday wear"
-            },
-            {
-                id: 4,
-                title: "Coffee Maker - Programmable 12-Cup",
-                price: 89.99,
-                originalPrice: 119.99,
-                image: "assets/images/Coffee_Maker.jpg",
-                category: "home",
-                rating: 4.4,
-                reviews: 567,
-                description: "Programmable coffee maker with auto shut-off"
-            },
-            {
-                id: 5,
-                title: "Fitness Tracker - Heart Rate Monitor",
-                price: 149.99,
-                originalPrice: 199.99,
-                image: "assets/images/Fitness_Tracker.jpg",
-                category: "sports",
-                rating: 4.6,
-                reviews: 1789,
-                description: "Advanced fitness tracking with heart rate monitoring"
-            },
-            {
-                id: 6,
-                title: "Best Seller Novel - Adventure Series",
-                price: 14.99,
-                originalPrice: 19.99,
-                image: "assets/images/Adventure_Series.jpg",
-                category: "books",
-                rating: 4.8,
-                reviews: 3421,
-                description: "Thrilling adventure novel from bestselling author"
-            },
-            {
-                id: 7,
-                title: "Gaming Mouse - RGB Lighting",
-                price: 59.99,
-                originalPrice: 79.99,
-                image: "assets/images/Gaming_Mouse.jpg",
-                category: "electronics",
-                rating: 4.5,
-                reviews: 945,
-                description: "High-precision gaming mouse with customizable RGB"
-            },
-            {
-                id: 8,
-                title: "Board Game - Strategy Adventure",
-                price: 34.99,
-                originalPrice: 49.99,
-                image: "assets/images/Board_Game.jpg",
-                category: "toys",
-                rating: 4.7,
-                reviews: 678,
-                description: "Exciting strategy board game for family fun"
-            },
-            {
-                id: 9,
-                title: "Yoga Mat - Non-Slip Premium",
-                price: 39.99,
-                originalPrice: 54.99,
-                image: "assets/images/Yoga_Mat.jpg",
-                category: "sports",
-                rating: 4.6,
-                reviews: 1234,
-                description: "High-quality non-slip yoga mat for all exercises"
-            },
-            {
-                id: 10,
-                title: "Kitchen Knife Set - Professional Grade",
-                price: 129.99,
-                originalPrice: 179.99,
-                image: "assets/images/Knife_Set.jpg",
-                category: "home",
-                rating: 4.8,
-                reviews: 456,
-                description: "Professional kitchen knife set with wooden block"
-            },
-            {
-                id: 11,
-                title: "Wireless Earbuds - True Wireless",
-                price: 99.99,
-                originalPrice: 129.99,
-                image: "assets/images/EarPods.jpg",
-                category: "electronics",
-                rating: 4.4,
-                reviews: 2134,
-                description: "True wireless earbuds with charging case"
-            },
-            {
-                id: 12,
-                title: "Women's Running Shoes - Lightweight",
-                price: 89.99,
-                originalPrice: 119.99,
-                image: "assets/images/Women_Running_Shoes.jpg",
-                category: "clothing",
-                rating: 4.5,
-                reviews: 1876,
-                description: "Comfortable lightweight running shoes for women"
-            }
-        ];
+function toggleWish(id, btn) {
+  wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id];
+  save('wish', wish); btn.classList.toggle('on', wish.includes(id)); updateWishCount();
+  if (state.cat === 'wish') render();
+}
+function updateWishCount() { $('wishCount').textContent = wish.length; }
+function showWishlist() { state.cat = 'wish'; render(); $('products').scrollIntoView(); showToast(`Showing ${wish.length} wishlist items`, 'info'); }
 
-        // Global variables
-        let cart = JSON.parse(localStorage.getItem('cart')) || [];
-        let currentProducts = [...products];
+function searchProducts() {
+  state.q = $('searchInput').value.toLowerCase().trim(); render();
+  if (!applyFilters().length) showToast(`No results found for "${state.q}"`, 'info');
+  $('products').scrollIntoView();
+}
+$('searchInput').addEventListener('keypress', e => { if (e.key === 'Enter') searchProducts(); });
+$('searchInput').addEventListener('input', e => { if (!e.target.value) { state.q = ''; render(); } });
 
-        // Initialize the application
-        document.addEventListener('DOMContentLoaded', function() {
-            displayProducts(products);
-            updateCartUI();
-            
-            // Add fade-in animation to product cards
-            setTimeout(() => {
-                document.querySelectorAll('.product-card').forEach((card, index) => {
-                    setTimeout(() => {
-                        card.classList.add('fade-in-up');
-                    }, index * 100);
-                });
-            }, 100);
-        });
+function filterByCategory(c) {
+  state.cat = state.cat === c ? 'all' : c; render();
+  if (state.cat !== 'all') { $('products').scrollIntoView(); showToast(`Showing ${categories.find(x => x[0] === c)[2]}`, 'info'); }
+}
+function sortProducts(t) { state.sort = t; render(); showToast({ 'price-low': 'Sorted by price: Low to High', 'price-high': 'Sorted by price: High to Low', rating: 'Sorted by rating' }[t], 'info'); }
+function setMaxPrice(v) { state.max = +v; $('priceVal').textContent = v; render(); }
+function resetFilters() {
+  Object.assign(state, { cat: 'all', q: '', sort: 'featured', max: 200 });
+  $('searchInput').value = ''; $('priceRange').value = 200; $('priceVal').textContent = 200; render();
+}
 
-        // Display products
-        function displayProducts(productsToShow) {
-            const container = document.getElementById('productsContainer');
-            container.innerHTML = '';
+function signIn() {
+  const email = $('email').value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) return showToast('Please enter a valid email', 'warning');
+  const name = email.split('@')[0]; save('user', name); $('userName').textContent = name;
+  bootstrap.Modal.getInstance($('loginModal')).hide(); showToast(`Welcome back, ${name}!`, 'success');
+}
 
-            if (productsToShow.length === 0) {
-                container.innerHTML = '<div class="col-12 text-center"><h4>No products found</h4></div>';
-                return;
-            }
+function setTheme(t) {
+  document.documentElement.setAttribute('data-bs-theme', t);
+  $('themeIcon').className = 'fas fa-' + (t === 'dark' ? 'sun' : 'moon');
+  try { localStorage.setItem('theme', t); } catch {}
+}
+function toggleTheme() { setTheme(document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark'); }
 
-            productsToShow.forEach(product => {
-                const productCard = createProductCard(product);
-                container.appendChild(productCard);
-            });
-        }
+function tickDeal() {
+  const end = new Date(); end.setHours(24, 0, 0, 0);
+  const s = Math.floor((end - Date.now()) / 1000), p = n => String(n).padStart(2, '0');
+  $('dealTimer').textContent = `${p(Math.floor(s / 3600))}:${p(Math.floor(s % 3600 / 60))}:${p(s % 60)}`;
+}
 
-        // Create product card element
-        function createProductCard(product) {
-            const col = document.createElement('div');
-            col.className = 'col-lg-3 col-md-4 col-sm-6 mb-4';
-            
-            const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
-            
-            col.innerHTML = `
-                <div class="product-card">
-                    <img src="${product.image}" alt="${product.title}" class="product-image">
-                    <a href="#" class="product-title">${product.title}</a>
-                    <div class="rating">
-                        <div class="stars">
-                            ${generateStars(product.rating)}
-                        </div>
-                        <span class="rating-count">(${product.reviews.toLocaleString()})</span>
-                    </div>
-                    <div class="product-price">
-                        $${product.price}
-                        <span class="original-price">$${product.originalPrice}</span>
-                        <small class="text-success ms-2">${discount}% off</small>
-                    </div>
-                    <button class="btn add-to-cart" onclick="addToCart(${product.id})">
-                        <i class="fas fa-cart-plus me-2"></i>Add to Cart
-                    </button>
-                    <button class="btn buy-now" onclick="buyNow(${product.id})">
-                        <i class="fas fa-bolt me-2"></i>Buy Now
-                    </button>
-                </div>
-            `;
-            
-            return col;
-        }
+function showToast(message, type = 'info') {
+  const box = document.querySelector('.toast-container'), el = document.createElement('div');
+  const icon = type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle';
+  el.className = 'toast custom-toast show';
+  el.innerHTML = `<div class="toast-header"><i class="fas fa-${icon} me-2"></i><strong class="me-auto">Amazon Clone</strong><button type="button" class="btn-close" aria-label="Close"></button></div><div class="toast-body">${message}</div>`;
+  el.querySelector('.btn-close').onclick = () => el.remove();
+  box.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
 
-        // Generate star rating HTML
-        function generateStars(rating) {
-            let stars = '';
-            const fullStars = Math.floor(rating);
-            const hasHalfStar = rating % 1 !== 0;
-            
-            for (let i = 0; i < fullStars; i++) {
-                stars += '<i class="fas fa-star"></i>';
-            }
-            
-            if (hasHalfStar) {
-                stars += '<i class="fas fa-star-half-alt"></i>';
-            }
-            
-            const emptyStars = 5 - Math.ceil(rating);
-            for (let i = 0; i < emptyStars; i++) {
-                stars += '<i class="far fa-star"></i>';
-            }
-            
-            return stars;
-        }
+function confetti() {
+  const c = $('confetti'), x = c.getContext('2d'), cols = ['#FF9900', '#FEBD69', '#232F3E', '#ffffff', '#B12704'];
+  c.width = innerWidth; c.height = innerHeight;
+  let ps = Array.from({ length: 140 }, () => ({ x: innerWidth / 2, y: innerHeight / 2, vx: (Math.random() - .5) * 18, vy: Math.random() * -14 - 2, s: 4 + Math.random() * 6, c: cols[Math.random() * 5 | 0], l: 1 }));
+  (function f() {
+    x.clearRect(0, 0, c.width, c.height);
+    ps = ps.filter(p => p.l > 0);
+    ps.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.l -= .012; x.globalAlpha = p.l; x.fillStyle = p.c; x.fillRect(p.x, p.y, p.s, p.s); });
+    if (ps.length) requestAnimationFrame(f); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
 
-        // Add to cart functionality
-        function addToCart(productId) {
-            const product = products.find(p => p.id === productId);
-            if (product) {
-                const existingItem = cart.find(item => item.id === productId);
-                
-                if (existingItem) {
-                    existingItem.quantity += 1;
-                } else {
-                    cart.push({...product, quantity: 1});
-                }
-                
-                localStorage.setItem('cart', JSON.stringify(cart));
-                updateCartUI();
-                showToast(`${product.title} added to cart!`, 'success');
-                
-                // Add animation to cart icon
-                const cartIcon = document.querySelector('.fa-shopping-cart');
-                cartIcon.style.animation = 'none';
-                setTimeout(() => {
-                    cartIcon.style.animation = 'pulse 0.5s ease-in-out';
-                }, 10);
-            }
-        }
+addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  $('bar').style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+  $('topBtn').classList.toggle('show', scrollY > 500);
+}, { passive: true });
 
-        // Buy now functionality
-        function buyNow(productId) {
-            addToCart(productId);
-            toggleCart();
-            showToast('Redirecting to checkout...', 'info');
-        }
+addEventListener('keydown', e => {
+  const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if (((e.ctrlKey || e.metaKey) && e.key === 'k') || (e.key === '/' && !typing)) { e.preventDefault(); $('searchInput').focus(); }
+});
 
-        // Update cart UI
-        function updateCartUI() {
-            const cartCount = document.getElementById('cartCount');
-            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
-            cartCount.textContent = totalItems;
-            
-            updateCartSidebar();
-        }
-
-        // Update cart sidebar
-        function updateCartSidebar() {
-            const cartItems = document.getElementById('cartItems');
-            const cartTotal = document.getElementById('cartTotal');
-            
-            if (cart.length === 0) {
-                cartItems.innerHTML = '<p class="text-center text-muted">Your cart is empty</p>';
-                cartTotal.textContent = '0.00';
-                return;
-            }
-            
-            let html = '';
-            let total = 0;
-            
-            cart.forEach(item => {
-                total += item.price * item.quantity;
-                html += `
-                    <div class="cart-item d-flex align-items-center mb-3 p-2 border-bottom">
-                        <img src="${item.image}" alt="${item.title}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;">
-                        <div class="ms-3 flex-grow-1">
-                            <h6 class="mb-1" style="font-size: 0.9rem;">${item.title.substring(0, 30)}...</h6>
-                            <div class="d-flex align-items-center">
-                                <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${item.id}, -1)">-</button>
-                                <span class="mx-2">${item.quantity}</span>
-                                <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${item.id}, 1)">+</button>
-                                <button class="btn btn-sm btn-outline-danger ms-auto" onclick="removeFromCart(${item.id})">
-                                    <i class="fas fa-trash"></i>
-                                </button>
-                            </div>
-                            <small class="text-muted">${item.price} each</small>
-                        </div>
-                    </div>
-                `;
-            });
-            
-            cartItems.innerHTML = html;
-            cartTotal.textContent = total.toFixed(2);
-        }
-
-        // Update quantity
-        function updateQuantity(productId, change) {
-            const item = cart.find(item => item.id === productId);
-            if (item) {
-                item.quantity += change;
-                if (item.quantity <= 0) {
-                    removeFromCart(productId);
-                } else {
-                    localStorage.setItem('cart', JSON.stringify(cart));
-                    updateCartUI();
-                }
-            }
-        }
-
-        // Remove from cart
-        function removeFromCart(productId) {
-            cart = cart.filter(item => item.id !== productId);
-            localStorage.setItem('cart', JSON.stringify(cart));
-            updateCartUI();
-            showToast('Item removed from cart', 'warning');
-        }
-
-        // Toggle cart sidebar
-        function toggleCart() {
-            const cartSidebar = new bootstrap.Offcanvas(document.getElementById('cartSidebar'));
-            cartSidebar.show();
-        }
-
-        // Search functionality
-        function searchProducts() {
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
-            
-            if (searchTerm === '') {
-                displayProducts(products);
-                return;
-            }
-            
-            const filteredProducts = products.filter(product => 
-                product.title.toLowerCase().includes(searchTerm) ||
-                product.description.toLowerCase().includes(searchTerm) ||
-                product.category.toLowerCase().includes(searchTerm)
-            );
-            
-            displayProducts(filteredProducts);
-            
-            if (filteredProducts.length === 0) {
-                showToast(`No results found for "${searchTerm}"`, 'info');
-            }
-        }
-
-        // Add enter key support for search
-        document.getElementById('searchInput').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                searchProducts();
-            }
-        });
-
-        // Filter by category
-        function filterByCategory(category) {
-            const filteredProducts = products.filter(product => product.category === category);
-            displayProducts(filteredProducts);
-            
-            // Update page title
-            const categoryNames = {
-                'electronics': 'Electronics',
-                'clothing': 'Clothing & Fashion',
-                'home': 'Home & Garden',
-                'books': 'Books & Literature',
-                'sports': 'Sports & Outdoors',
-                'toys': 'Toys & Games'
-            };
-            
-            showToast(`Showing ${categoryNames[category]} products`, 'info');
-        }
-
-        // Sort products
-        function sortProducts(sortType) {
-            let sortedProducts = [...currentProducts];
-            
-            switch (sortType) {
-                case 'price-low':
-                    sortedProducts.sort((a, b) => a.price - b.price);
-                    showToast('Sorted by price: Low to High', 'info');
-                    break;
-                case 'price-high':
-                    sortedProducts.sort((a, b) => b.price - a.price);
-                    showToast('Sorted by price: High to Low', 'info');
-                    break;
-                case 'rating':
-                    sortedProducts.sort((a, b) => b.rating - a.rating);
-                    showToast('Sorted by rating', 'info');
-                    break;
-            }
-            
-            currentProducts = sortedProducts;
-            displayProducts(sortedProducts);
-        }
-
-        // Show toast notification
-        function showToast(message, type = 'info') {
-            const toastContainer = document.querySelector('.toast-container');
-            const toastId = 'toast_' + Date.now();
-            
-            const toastHtml = `
-                <div id="${toastId}" class="toast custom-toast show" role="alert" aria-live="assertive" aria-atomic="true">
-                    <div class="toast-header">
-                        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'} me-2"></i>
-                        <strong class="me-auto">Amazon Clone</strong>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Close"></button>
-                    </div>
-                    <div class="toast-body">
-                        ${message}
-                    </div>
-                </div>
-            `;
-            
-            toastContainer.insertAdjacentHTML('beforeend', toastHtml);
-            
-            // Auto-hide toast after 3 seconds
-            setTimeout(() => {
-                const toastElement = document.getElementById(toastId);
-                if (toastElement) {
-                    const toast = bootstrap.Toast.getInstance(toastElement);
-                    if (toast) toast.hide();
-                    setTimeout(() => toastElement.remove(), 300);
-                }
-            }, 3000);
-        }
-
-        // Simulate loading animation
-        function showLoading(button) {
-            const originalText = button.innerHTML;
-            button.innerHTML = '<span class="loading"></span> Loading...';
-            button.disabled = true;
-            
-            setTimeout(() => {
-                button.innerHTML = originalText;
-                button.disabled = false;
-            }, 1000);
-        }
-
-        // Add click handlers for buttons with loading animation
-        document.addEventListener('click', function(e) {
-            if (e.target.matches('.add-to-cart') || e.target.matches('.buy-now')) {
-                showLoading(e.target);
-            }
-        });
-
-        // Initialize Prism.js for syntax highlighting
-        if (typeof Prism !== 'undefined') {
-            Prism.highlightAll();
-        }
-
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // Add keyboard navigation for better accessibility
-        document.addEventListener('keydown', function(e) {
-            // ESC to close cart
-            if (e.key === 'Escape') {
-                const cartSidebar = bootstrap.Offcanvas.getInstance(document.getElementById('cartSidebar'));
-                if (cartSidebar) cartSidebar.hide();
-            }
-            
-            // Ctrl/Cmd + K to focus search
-            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-                e.preventDefault();
-                document.getElementById('searchInput').focus();
-            }
-        });
-
-        // Performance monitoring (optional)
-        if ('performance' in window) {
-            window.addEventListener('load', function() {
-                setTimeout(function() {
-                    const perfData = performance.getEntriesByType('navigation')[0];
-                    console.log('Page Load Time:', perfData.loadEventEnd - perfData.fetchStart, 'ms');
-                }, 0);
-            });
-        }
-
-        // Service worker registration for offline functionality (optional)
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function() {
-                navigator.serviceWorker.register('/sw.js').then(function(registration) {
-                    console.log('ServiceWorker registration successful');
-                }).catch(function(err) {
-                    console.log('ServiceWorker registration failed');
-                });
-            });
-        }
-
-        // Add intersection observer for lazy loading images
-        if ('IntersectionObserver' in window) {
-            const imageObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const img = entry.target;
-                        img.src = img.dataset.src || img.src;
-                        img.classList.remove('lazy');
-                        imageObserver.unobserve(img);
-                    }
-                });
-            });
-
-            // Observe all product images
-            document.querySelectorAll('.product-image').forEach(img => {
-                imageObserver.observe(img);
-            });
-        }
-
-        // Export functions for testing (optional)
-        window.amazonClone = {
-            addToCart,
-            removeFromCart,
-            searchProducts,
-            filterByCategory,
-            sortProducts,
-            products
-        };
-
-        console.log('Amazon Clone loaded successfully!');
-        console.log('Products:', products.length);
-        console.log('Features: Search, Filter, Sort, Cart, Responsive Design, Animations');
-    </script>
+window.amazonClone = { addToCart, removeFromCart, searchProducts, filterByCategory, sortProducts, products };
+</script>
 </body>
 </html>
-
