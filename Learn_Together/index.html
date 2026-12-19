@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem("ev-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(){try{var m=localStorage.getItem("ev-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=m}catch(e){document.documentElement.dataset.theme="light"}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="A platform for students and teachers to collaborate, share resources and enjoy learning together.">
 <title>Learn Together</title>
@@ -36,6 +36,7 @@ section{padding:5rem 0}
 .btn-green:hover{background:#abce90}
 :focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
 
+
 .nav{position:fixed;top:1rem;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border-radius:100vw;padding:.5rem 1rem .5rem .75rem;box-shadow:0 30px 60px rgba(27,31,10,.08);position:relative}
 .brand{display:flex;align-items:center;gap:.75rem;font-weight:700;font-size:1.25rem}
@@ -56,12 +57,14 @@ section{padding:5rem 0}
 }
 @media(min-width:861px){.nav-panel{display:flex;align-items:center;gap:1rem}}
 
+
 .hero{min-height:100vh;display:flex;align-items:flex-end;text-align:center;color:#fff;padding:8rem 0 4rem}
 .hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:-1}
 .hero h1{font-size:clamp(3rem,11vw,7.5rem);font-weight:700;margin-bottom:1rem}
 .hero p{font-size:1.25rem;font-weight:500;max-width:600px;margin:0 auto 1.75rem;text-shadow:0 2px 4px rgba(0,0,0,.3)}
 .namaste{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:50px;padding:.3rem 1rem;font-size:.95rem;margin-bottom:1.25rem}
 .band{min-height:60vh;padding:0}
+
 
 .gallery{background:#fff;overflow:hidden}
 .track{display:flex;gap:2rem;width:max-content;animation:slide 30s linear infinite}
@@ -83,6 +86,7 @@ section{padding:5rem 0}
 .quote img{width:80px;height:80px;border-radius:50%;object-fit:cover;margin:1.25rem auto .75rem}
 .quote b{font-weight:600}
 
+
 .post{background:#fff;border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
 .post img{height:320px;object-fit:cover;border-radius:0}
 .post div{padding:1.5rem}
@@ -99,19 +103,15 @@ summary::after{content:"";width:.6rem;height:.6rem;border-right:2px solid #000;b
 details[open] summary::after{transform:rotate(225deg)}
 details p{margin-top:.85rem;color:#444}
 
-
 .video{position:relative;min-height:70vh;padding:0;overflow:hidden;background:#000}
 .video iframe{position:absolute;top:50%;left:50%;width:max(100%,177.78vh);height:max(100%,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}
 .video::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.3)}
-
-
 .cta{background:var(--saffron)}
 .cta form{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 input,textarea{font:inherit;width:100%;border:1px solid transparent;border-radius:40px;padding:1rem 1.5rem;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 input:focus,textarea:focus{border-color:var(--green)}
 .cta input{width:min(420px,100%)}
 .note{text-align:center;margin-top:1rem;font-weight:600;min-height:1.5em}
-
 
 .ticker{background:#fff;overflow:hidden;padding:3rem 0}
 .ticker .track{animation-duration:25s;gap:3rem;font-size:clamp(2rem,5vw,4rem);font-weight:700;white-space:nowrap}
@@ -120,13 +120,11 @@ input:focus,textarea:focus{border-color:var(--green)}
 .metrics strong{display:block;font-size:clamp(2.5rem,6vw,4.5rem);color:var(--green)}
 .metrics span{font-size:1.4rem;font-weight:600}
 
-
 .social{background:#fff;text-align:center}
 .social .row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
 .social a{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:.3s}
 .social a:hover{transform:translateY(-4px)}
 .social svg{width:30px;height:30px;fill:currentColor}
-
 
 .form{max-width:760px;margin-inline:auto;display:grid;gap:1rem}
 .form .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -210,7 +208,6 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--saf
 .uiverse-btn.sent .state--sent span{opacity:0;animation:slideDown .8s ease forwards calc(var(--i)*.2s)}
 .uiverse-btn.sent .state--sent .icon svg{opacity:0;animation:appear 1.2s ease forwards .8s}
 @keyframes appear{0%{opacity:0;transform:scale(4) rotate(-40deg);color:var(--primary);filter:blur(4px)}30%{opacity:1;transform:scale(.6);filter:blur(1px)}50%{opacity:1;transform:scale(1.2);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
-
 .hero h1{background:linear-gradient(90deg,#fff,#ffd9a0,#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 8px 24px rgba(0,0,0,.45));animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:-200% 0}}
 .glass-row{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:2rem}
@@ -227,7 +224,7 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--saf
 input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(144,190,109,.4)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.track{animation:none}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
-
+/* ---------- dark mode ---------- */
 .theme-btn{width:42px;height:42px;border-radius:50%;border:0;background:rgba(27,31,10,.07);color:var(--ink);font-size:1.05rem;cursor:pointer;transition:.3s}
 .theme-btn:hover{background:var(--saffron);color:#fff;transform:rotate(25deg)}
 [data-theme=dark]{
@@ -243,7 +240,6 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(144,190,109,.4)}
   summary::after{background-color:#2a2f3a}
   #pre{background:#101216}
 }
-
 
 .cat-02a,.cat-02b,.cat-03a,.cat-03b{padding:0;width:100%}
 .cat-02a{background:#f6f3ec;font-family:'Space Grotesk',system-ui,sans-serif}
@@ -401,7 +397,7 @@ body{transition:background-color .4s,color .4s}
 
   <section class="video">
     <div class="vtext"><h2>Experience Learning Differently</h2><p>Watch how EduVibe is transforming classrooms around the world.</p><a class="btn btn-red" href="#join">Join the fun</a></div>
-    <iframe src="https://www.youtube.com/embed/v7HY7IecFQY?autoplay=1&loop=1&playlist=v7HY7IecFQY&start=20&mute=1&playsinline=1&controls=0" title="Background video" allow="autoplay; encrypted-media" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+    <iframe src="https://www.youtube-nocookie.com/embed/v7HY7IecFQY?autoplay=1&loop=1&playlist=v7HY7IecFQY&start=20&mute=1&playsinline=1&controls=0" title="Background video" allow="autoplay; encrypted-media" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
   </section>
 
   <section class="cta" id="join">
@@ -473,10 +469,10 @@ body{transition:background-color .4s,color .4s}
   </div>
 </footer>
 
-
 <script src="https://cdn.jsdelivr.net/npm/jarallax@2.2.1/dist/jarallax.min.js"></script>
 <script>
 const IMG = n => `https://paras367.github.io/Advanced_Codes/Learn_Together/assets/images/photo${n}.jpg`;
+
 
 const cheers = [
   [7,"This site turned my boring classes into epic adventures!","Emily, Student"],
@@ -498,7 +494,8 @@ const posts = [
 document.getElementById('posts').innerHTML = posts.map(([n,d,t,s]) =>
   `<article class="post tilt-card"><img src="${IMG(n)}" alt="" loading="lazy"><div><time datetime="${d}">${d}</time><h3>${t}</h3><p>${s}</p></div></article>`).join('');
 
-const g = [2,3,4,5].map(n => `<img src="${IMG(n)}" alt="Gallery photo ${n-1}" loading="lazy">`).join('');
+
+const g = [2,3,4,5].map(n => `<img src="${IMG(n)}" alt="Gallery photo ${n-1}">`).join('');
 document.getElementById('gal').innerHTML = g + g;
 const t = '☁️ Best offers ☁️ Free delivery ☁️ Perfect design ☁️ Comfort ☁️ Support 24/7 ☁️ Vibes ';
 document.getElementById('tick').innerHTML = `<span>${t}</span><span>${t}</span>`;
@@ -506,8 +503,7 @@ document.getElementById('tick').innerHTML = `<span>${t}</span><span>${t}</span>`
 
 if (window.jarallax && !matchMedia('(prefers-reduced-motion: reduce)').matches) jarallax(document.querySelectorAll('.jarallax'));
 
-document.getElementById('gal2').innerHTML = [5,4,3,2].map(n => `<img src="${IMG(n)}" alt="" loading="lazy">`).join('').repeat(2);
-
+document.getElementById('gal2').innerHTML = [5,4,3,2].map(n => `<img src="${IMG(n)}" alt="">`).join('').repeat(2);
 
 const nav = document.querySelector('.nav'), topBtn = document.getElementById('top-btn'), bar = document.getElementById('bar');
 addEventListener('scroll', () => {
@@ -518,13 +514,11 @@ addEventListener('scroll', () => {
 }, { passive: true });
 topBtn.onclick = () => scrollTo({ top: 0 });
 
-
 const links = [...document.querySelectorAll('.menu a')];
 const spy = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
 }), { rootMargin: '-40% 0px -55% 0px' });
 ['top', 'blog', 'social'].forEach(id => spy.observe(document.getElementById(id)));
-
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function count(s) {
@@ -545,7 +539,6 @@ if (!still) {
   document.querySelectorAll('.title,.quote,.post,details,.metrics .grid3>div,.info div,.about .wrap>*').forEach(el => { el.classList.add('rv'); io.observe(el); });
 }
 
-
 const ic = { 'Phone': 'phone', 'Email': 'envelope', 'Address': 'location-dot', 'Office Hours': 'clock' };
 document.querySelectorAll('.info h3').forEach(h => h.insertAdjacentHTML('beforebegin', `<i class="fa-solid fa-${ic[h.textContent]}" aria-hidden="true"></i>`));
 
@@ -562,14 +555,12 @@ document.querySelectorAll('.gallery img').forEach(i => i.addEventListener('click
 lb.addEventListener('click', () => lb.classList.remove('on'));
 addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
 
-
 const burger = document.querySelector('.burger'), panel = document.getElementById('panel');
 burger.addEventListener('click', () => {
   const open = panel.classList.toggle('open');
   burger.setAttribute('aria-expanded', open);
 });
 panel.addEventListener('click', e => { if (e.target.closest('a')) { panel.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
-
 
 document.querySelectorAll('form[data-msg]').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault();
@@ -585,7 +576,6 @@ const rootEl = document.documentElement, tbtn = document.getElementById('theme')
 const paintTheme = () => tbtn.innerHTML = `<i class="fa-solid fa-${rootEl.dataset.theme === 'dark' ? 'sun' : 'moon'}"></i>`;
 tbtn.onclick = () => { rootEl.dataset.theme = rootEl.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('ev-theme', rootEl.dataset.theme); } catch {} paintTheme(); };
 paintTheme();
-
 
 const asm = document.getElementById('asm');
 asm.setAttribute('aria-label', asm.textContent);
